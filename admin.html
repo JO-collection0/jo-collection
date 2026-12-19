@@ -114,7 +114,32 @@ const images=[];const total=photoItems.length;for(let k=0;k<total;k++){const it=
 const oldPrice=$('oldPrice').value.trim();const payload={name:$('name').value.trim(),product_type:$('type').value,category:$('category').value,price:Number($('price').value),old_price:oldPrice?Number(oldPrice):null,description:$('description').value.trim(),image_url:imageUrl,images,stock:$('stock').checked&&qty>0,stock_quantity:qty,is_new:$('isNew').checked,is_featured:$('featured').checked,occasions:$('occasions').value.split(',').map(x=>x.trim()).filter(Boolean)};
 const r=id?await client.from('products').update(payload).eq('id',id):await client.from('products').insert(payload);if(r.error)throw r.error;resetForm();message('productStatus','Pwodwi a anrejistre avèk siksè.','success');await loadProducts();
 }catch(err){const txt=erreurReseau(err)?'la connexion avec le serveur a été interrompue (réseau lent ou coupé). Vos informations sont toujours dans le formulaire : vérifiez votre réseau puis réessayez.':(err.message||String(err));message('productStatus','Erè : '+txt,'error');}finally{btn.disabled=false;btn.textContent=$('productId').value?'Mettre à jour le produit':'Enregistrer le produit';}});
-async function loadProducts(){$('productList').innerHTML='<p class="hint">Chargement…</p>';const r=await client.from('products').select('*').order('created_at',{ascending:false});if(r.error){$('productList').textContent='Impossible de charger les produits : '+r.error.message;return;}if(!r.data.length){$('productList').innerHTML='<p class="hint">Pa gen pwodwi nan bazdone a ankò. Ajoute premye pwodwi a anlè a.</p>';return;}$('productList').innerHTML=r.data.map(p=>`<article class="product"><img src="${h(p.image_url||'')}" alt="" onerror="this.style.visibility='hidden'"><div><strong>${h(p.name)}</strong><small>${fmt(p.price)} · ${Number(p.stock_quantity??0)} an stock · ${p.stock?'Disponible':'Épuisé'} · ${h(p.category)}</small></div><div class="actions"><button class="alt" data-edit="${h(p.id)}" type="button">Modifier</button><button class="danger" data-delete="${h(p.id)}" type="button">Supprimer</button></div></article>`).join('');}
+async function loadProducts(){
+  const list=$('productList');
+  list.innerHTML='<p class="hint">Chargement…</p>';
+
+  try{
+    const r=await client.from('products')
+      .select('*')
+      .order('created_at',{ascending:false});
+
+    if(r.error)throw r.error;
+
+    if(!r.data||!r.data.length){
+      list.innerHTML='<p class="hint">Pa gen pwodwi nan bazdone a ankò. Ajoute premye pwodwi a anlè a.</p>';
+      return;
+    }
+
+    list.innerHTML=r.data.map(p=>`<article class="product"><img src="${h(p.image_url||'')}" alt="" onerror="this.style.visibility='hidden'"><div><strong>${h(p.name)}</strong><small>${fmt(p.price)} · ${Number(p.stock_quantity??0)} an stock · ${p.stock?'Disponible':'Épuisé'} · ${h(p.category)}</small></div><div class="actions"><button class="alt" data-edit="${h(p.id)}" type="button">Modifier</button><button class="danger" data-delete="${h(p.id)}" type="button">Supprimer</button></div></article>`).join('');
+
+  }catch(err){
+    const detail=erreurReseau(err)
+      ?'Vérifiez votre connexion Internet puis appuyez sur Actualiser.'
+      :(err.message||'Une erreur inattendue est survenue.');
+
+    list.textContent='Impossible de charger les produits : '+detail;
+  }
+}
 $('productList').addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]');const del=e.target.closest('[data-delete]');if(edit){const r=await client.from('products').select('*').eq('id',edit.dataset.edit).single();if(r.error){message('productStatus',r.error.message,'error');return;}const p=r.data;$('productId').value=p.id;$('name').value=p.name;$('type').value=p.product_type;$('category').value=p.category;$('price').value=p.price;$('oldPrice').value=p.old_price??'';$('description').value=p.description;$('quantity').value=p.stock_quantity??0;$('stock').checked=Boolean(p.stock)&&Number(p.stock_quantity??0)>0;$('isNew').checked=p.is_new;$('featured').checked=p.is_featured;$('occasions').value=(p.occasions||[]).join(', ');$('photos').value='';clearPhotos();photoItems=((p.images&&p.images.length)?p.images:(p.image_url?[p.image_url]:[])).map(u=>({kind:'old',url:u}));renderPhotos();$('formTitle').textContent='Modifier : '+p.name;$('saveBtn').textContent='Mettre à jour le produit';window.scrollTo({top:0,behavior:'smooth'});}if(del){if(!confirm('Supprimer ce produit de la boutique ?'))return;const r=await client.from('products').delete().eq('id',del.dataset.delete);if(r.error)message('productStatus','Suppression impossible : '+r.error.message,'error');else{message('productStatus','Produit supprimé.','success');await loadProducts();}}});
 $('refreshBtn').addEventListener('click',loadProducts);
 })();
