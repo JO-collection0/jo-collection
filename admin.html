@@ -91,7 +91,17 @@ async function login(){
 $('loginBtn').addEventListener('click',login);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
 $('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();$('app').classList.add('hidden');$('authCard').classList.remove('hidden');$('password').value='';});
-client.auth.getSession().then(r=>{if(r.data.session)showApp(r.data.session);});
+client.auth.getSession()
+  .then(({data,error})=>{
+    if(error){
+      message('authStatus','Impossible de vérifier la session. Réessayez de vous connecter.','error');
+      return;
+    }
+    if(data.session)showApp(data.session);
+  })
+  .catch(()=>{
+    message('authStatus','Impossible de vérifier la session. Vérifiez votre connexion Internet puis réessayez.','error');
+  });
 async function lireEnMemoire(file){try{return new Blob([await file.arrayBuffer()],{type:file.type||'image/jpeg'});}catch(e){throw new Error('Impossible de lire cette photo. Si elle est seulement dans le cloud (Google Photos), téléchargez-la d’abord sur le téléphone, puis choisissez-la à nouveau.');}}
 async function compresserImage(file){const copie=await lireEnMemoire(file);try{const bmp=await createImageBitmap(copie,{imageOrientation:'from-image'});const ratio=Math.min(1,1400/Math.max(bmp.width,bmp.height));const w=Math.round(bmp.width*ratio),h=Math.round(bmp.height*ratio);const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);const blob=await new Promise(res=>c.toBlob(res,'image/jpeg',0.85));if(blob&&blob.size<copie.size)return{blob:blob,type:'image/jpeg',ext:'jpg'};}catch(e){}return{blob:copie,type:copie.type,ext:null};}
 function erreurReseau(err){const m=(err&&err.message)||String(err);return /failed to fetch|networkerror|load failed|network request failed|fetch failed/i.test(m);}
