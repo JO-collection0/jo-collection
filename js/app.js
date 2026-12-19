@@ -695,7 +695,7 @@
       if(msgs.length){ remplirRecap(); afficherAvis(msgs); $("dlgCommande").scrollTop = 0; return; }   // quelque chose a changé : le client revoit et reconfirme
       var d = donneesCmd;
       var heureLocale = new Date().getHours();
-      var salutation = (heureLocale >= 5 && heureLocale < 18) ? "Bonjour" : "Bonsoir";
+      var salutation = (heureLocale >= 5 && heureLocale < 12) ? "Bonjour" : "Bonsoir";
       var lignes = [salutation+" JO Collection, je souhaite passer une commande de :",""];
       ids.forEach(function(id){ var p=trouver(id); lignes.push("♡ "+panier[id]+" × "+p.nom+" — "+fmt(p.prix*panier[id])); });
       lignes.push("", t("wa_total")+" : "+fmt(totalPanier())+(d.retrait ? "" : " (hors frais de livraison)"), "", t("wa_nom")+" : "+d.nom, t("wa_tel")+" : "+d.tel, t("wa_mode")+" : "+d.mode);
