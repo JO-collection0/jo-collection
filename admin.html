@@ -53,7 +53,41 @@ function clearMessage(id){$(id).textContent='';$(id).className='status hidden';}
 function h(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function fmt(n){return Number(n||0).toLocaleString('fr-FR')+' HTG';}
 function showApp(session){const email=session?.user?.email?.toLowerCase();if(email!==ADMIN_EMAIL){client.auth.signOut();message('authStatus','Cette adresse n’est pas autorisée à administrer la boutique.','error');return;}$('authCard').classList.add('hidden');$('app').classList.remove('hidden');loadProducts();}
-async function login(){clearMessage('authStatus');const password=$('password').value;if(!password){message('authStatus','Saisissez votre mot de passe.','error');return;}$('loginBtn').disabled=true;const r=await client.auth.signInWithPassword({email:ADMIN_EMAIL,password});$('loginBtn').disabled=false;if(r.error)message('authStatus','Connexion impossible : '+r.error.message,'error');else showApp(r.data.session);}
+async function login(){
+  clearMessage('authStatus');
+
+  const password = $('password').value;
+
+  if(!password){
+    message('authStatus','Saisissez votre mot de passe.','error');
+    return;
+  }
+
+  $('loginBtn').disabled = true;
+
+  try {
+    const r = await client.auth.signInWithPassword({
+      email: ADMIN_EMAIL,
+      password: password
+    });
+
+    if(r.error){
+      message('authStatus','Connexion impossible : '+r.error.message,'error');
+    } else {
+      showApp(r.data.session);
+    }
+
+  } catch(err) {
+    message(
+      'authStatus',
+      'Connexion impossible. Vérifiez votre connexion Internet puis réessayez.',
+      'error'
+    );
+
+  } finally {
+    $('loginBtn').disabled = false;
+  }
+}
 $('loginBtn').addEventListener('click',login);
 $('password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
 $('logoutBtn').addEventListener('click',async()=>{await client.auth.signOut();$('app').classList.add('hidden');$('authCard').classList.remove('hidden');$('password').value='';});
