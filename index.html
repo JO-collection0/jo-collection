@@ -453,6 +453,37 @@
   @keyframes scintiller{0%,100%{opacity:.08;transform:scale(.72) rotate(0deg)}50%{opacity:.38;transform:scale(1.1) rotate(24deg)}}
   @media(prefers-reduced-motion:reduce){.etoile-scintillante{animation:none;opacity:.28}}
 
+
+  /* Programmes : panneau sombre, pastilles et grille de cartes (un seul panneau visible à la fois) */
+  section.prog{padding:clamp(28px,5vw,56px) 0}
+  .prog-panel{background:var(--nuit);color:var(--creme);border-radius:26px;padding:clamp(20px,4vw,36px);box-shadow:0 0 0 1px rgba(217,201,230,.16)}
+  .prog-entete{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .prog-panel h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.1;color:var(--creme)}
+  .prog-badge{background:var(--mauve);color:var(--nuit);font:700 .72rem var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:4px 10px;border-radius:8px}
+  .prog-sous{margin:8px 0 0;color:rgba(247,243,238,.62);line-height:1.55}
+  .prog-onglets{display:flex;gap:10px;overflow-x:auto;margin:20px -4px 22px;padding:4px;scrollbar-width:none}
+  .prog-onglets::-webkit-scrollbar{display:none}
+  .prog-onglet{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;min-height:50px;padding:8px 18px 8px 9px;border:0;border-radius:15px;background:rgba(255,255,255,.08);color:var(--creme);font:600 .96rem var(--sans);cursor:pointer;transition:background .2s ease,color .2s ease}
+  .prog-onglet:hover{background:rgba(255,255,255,.14)}
+  .prog-onglet[aria-selected="true"]{background:var(--mauve);color:var(--nuit)}
+  .prog-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#f6edf9,#c9a3d1);color:#2b1b33}
+  .prog-avatar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .prog-panneau[hidden]{display:none}
+  .prog-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media(min-width:880px){.prog-grille{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+  .prog-carte{display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(217,201,230,.10);color:inherit;text-decoration:none}
+  .prog-tuile{position:relative;display:grid;place-items:center;aspect-ratio:1/1;overflow:hidden;background:linear-gradient(145deg,#3b2748,#22152d)}
+  .prog-tuile svg{position:relative;width:42%;height:42%;fill:none;stroke:var(--mauve);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .prog-jo{position:absolute;right:-4%;bottom:-16%;font:400 clamp(4.6rem,24vw,7.4rem)/1 var(--serif);color:rgba(217,201,230,.12);user-select:none}
+  @media(min-width:880px){.prog-jo{font-size:6.2rem}}
+  .prog-corps{display:flex;flex:1;flex-direction:column;gap:5px;padding:13px 14px 16px}
+  .prog-corps h3{margin:0;font:600 1rem/1.25 var(--sans);color:var(--creme)}
+  .prog-corps p{margin:0;font-size:.86rem;line-height:1.45;color:rgba(247,243,238,.62)}
+  .prog-go{margin-top:auto;padding-top:10px;color:var(--mauve);font-weight:600;font-size:.85rem}
+  .prog-carte-action{box-shadow:inset 0 0 0 1.5px rgba(217,201,230,.5);transition:transform .2s ease,box-shadow .2s ease}
+  .prog-carte-action:hover,.prog-carte-action:focus-visible{transform:translateY(-3px);box-shadow:inset 0 0 0 1.5px var(--mauve)}
+  .prog-note{margin:20px 2px 0;font-size:.82rem;line-height:1.5;color:rgba(247,243,238,.5)}
+  @media(prefers-reduced-motion:reduce){.prog-onglet,.prog-carte-action{transition:none}.prog-carte-action:hover{transform:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "OnlineStore", "name": "JO Collection", "description": "Coffrets cadeaux et accessoires à Port-au-Prince, Haïti. Des idées pour chaque personne et chaque occasion.", "slogan": "Une petite boîte, beaucoup de sens", "telephone": "+50940963583", "email": "duplanjovensky07@gmail.com", "sameAs": ["https://www.instagram.com/ur_sky_y"], "address": {"@type": "PostalAddress", "addressLocality": "Port-au-Prince", "addressCountry": "HT"}, "currenciesAccepted": "HTG","url": "https://jo-collection0.github.io/jo-collection/",
 "image": "https://jo-collection0.github.io/jo-collection/og-image.jpg"}</script>
@@ -477,9 +508,9 @@
     <nav id="menuPrincipal" aria-label="Navigation principale">
       <a class="lien" href="#accueil">Accueil</a>
       <a class="lien" href="#produits" data-i18n="nav_produits">Boutique</a>
+      <a class="lien" href="#programmes">Programmes</a>
       <a class="lien" href="#apropos">À propos</a>
       <a class="lien" href="#galerieInstagram">Notre univers</a>
-      <a class="lien" href="#ecosysteme">Écosystème JO</a>
       <a class="lien" href="#livraison">Livraison</a>
       <a class="lien" href="#contact" data-i18n="nav_contact">Contact</a>
 
@@ -521,133 +552,7 @@
     <div><span class="repere-symbole" aria-hidden="true">♡</span><span><strong>Commande facile</strong><small>Échange direct avec notre équipe</small></span></div>
   </div>
 
-<section id="ecosysteme" class="ecosysteme" aria-labelledby="t-ecosysteme">
-  <div class="wrap">
-
-    <div class="ecosysteme-entete">
-      <p class="ecosysteme-surtitre">JO · UN UNIVERS EN MOUVEMENT</p>
-
-      <h2 id="t-ecosysteme">
-        Un écosystème, plusieurs façons de créer du lien.
-      </h2>
-
-      <p class="lead">
-        JO rassemble le commerce, les communautés étudiantes et les opportunités autour d’une même vision : rapprocher les personnes et faire naître de nouvelles possibilités.
-      </p>
-    </div>
-
-    <div class="eco-grille">
-
-      <!-- JO COLLECTION -->
-      <article class="eco-carte">
-        <span class="eco-numero">01</span>
-        <p class="eco-label">COMMERCE & CRÉATIVITÉ</p>
-        <h3>JO COLLECTION</h3>
-
-        <p>
-          Des coffrets cadeaux et des accessoires choisis avec soin pour célébrer les personnes et les moments qui comptent.
-        </p>
-
-        <a class="eco-lien" href="#produits">
-          Découvrir la boutique →
-        </a>
-      </article>
-
-      <!-- JO CAMPUS NETWORK -->
-      <article class="eco-carte">
-        <span class="eco-numero">02</span>
-        <p class="eco-label">COMMUNAUTÉ ÉTUDIANTE</p>
-        <h3>JO CAMPUS NETWORK</h3>
-
-        <p>
-          Un réseau d’ambassadeurs étudiants pour rapprocher JO COLLECTION des campus, partager les informations officielles et faciliter l’accès aux offres.
-        </p>
-
-        <p class="eco-slogan">« Yon rezo, mil posiblite. »</p>
-
-        <a class="eco-lien" href="#ambassadeur-unifa">
-          Découvrir le programme →
-        </a>
-      </article>
-
-      <!-- JO STUDENT PRIVILEGE -->
-      <article class="eco-carte">
-        <span class="eco-numero">03</span>
-        <p class="eco-label">AVANTAGES ÉTUDIANTS</p>
-        <h3>JO STUDENT PRIVILEGE</h3>
-
-        <p>
-          Une offre pensée pour rendre les commandes plus accessibles aux étudiants disposant d’une carte étudiante valide.
-        </p>
-
-        <ul class="eco-liste">
-          <li>Livraison à l’université sans frais, selon les modalités confirmées.</li>
-          <li>Commande minimale de 1 500 HTG.</li>
-          <li>Vérification du statut étudiant avant validation.</li>
-        </ul>
-
-        <a class="eco-lien" href="https://wa.me/50940963583?text=Bonjour%20JO%20Collection%2C%20je%20souhaite%20conna%C3%AEtre%20les%20conditions%20du%20JO%20Student%20Privilege.">
-          Connaître les conditions →
-        </a>
-      </article>
-
-    </div>
-
-    <!-- RECRUTEMENT UNIFA -->
-    <div id="ambassadeur-unifa" class="eco-recrutement">
-
-      <div class="eco-recrutement-texte">
-        <p class="eco-label">CAMPUS PILOTE · UNIFA</p>
-
-        <h3>Faites partie du réseau.</h3>
-
-        <p>
-          JO CAMPUS NETWORK démarre à l’UNIFA. Nous recherchons des étudiants sérieux, organisés, fiables et à l’aise dans la communication, capables de représenter le programme sur leur campus.
-        </p>
-
-        <p class="eco-commission">
-          <strong>Commission prévue : 5 %</strong> sur les ventes validées et attribuées à l’ambassadeur·rice. Aucun salaire fixe n’est annoncé.
-        </p>
-
-        <ul class="eco-liste">
-          <li>Être étudiant·e à l’UNIFA et posséder une carte étudiante valide.</li>
-          <li>Savoir communiquer avec respect.</li>
-          <li>Être organisé·e, ponctuel·le et capable d’assurer un suivi régulier.</li>
-        </ul>
-
-        <a class="btn btn-mauve"
-           href="https://wa.me/50940963583?text=Bonjour%20JO%20Collection%2C%20je%20souhaite%20candidater%20comme%20ambassadeur%20UNIFA.">
-          Candidater comme ambassadeur·rice
-        </a>
-      </div>
-
-      <div class="eco-recrutement-marque" aria-hidden="true">
-        <span>JO</span>
-        <small>CAMPUS NETWORK</small>
-      </div>
-
-    </div>
-
-    <p class="eco-note">
-      Les conditions de livraison, la disponibilité des produits et les modalités pratiques sont confirmées par JO COLLECTION avant chaque commande.
-    </p>
-
-  </div>
-</section>
-  
-  <section class="pour-tous" aria-labelledby="t-pour-tous">
-    <div class="wrap">
-      <div class="pour-tous-carte">
-        <p class="pour-tous-surtitre">JO Collection · Pour chaque personne</p>
-        <h2 id="t-pour-tous">Un cadeau pour chacun.</h2>
-        <p class="phrase-fr"><strong>Des attentions pensées pour tous, sans exception.</strong></p>
-        <p class="phrase-ht">Yon kado pou chak moun, san eksepsyon.</p>
-        <p class="petit-texte">Chez JO Collection, chacun mérite une attention particulière. Nous préparons des coffrets et sélectionnons des accessoires pour faire plaisir à toutes les personnes, quels que soient leur âge, leur style ou l’occasion.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="produits" aria-labelledby="t-produits">
+<section id="produits" aria-labelledby="t-produits">
     <div class="wrap">
       <div class="produits-entete">
         <h2 id="t-produits" data-i18n="prod_titre">Nos produits</h2>
@@ -661,6 +566,62 @@
       <div class="sur-mesure">
         <div><h3>Un coffret sur mesure ?</h3><p>Dites-nous pour qui, pour quelle occasion et votre budget : nous composons le coffret avec vous.</p></div>
         <a class="btn btn-mauve" id="surMesure">Écrire sur WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pour-tous" aria-labelledby="t-pour-tous">
+    <div class="wrap">
+      <div class="pour-tous-carte">
+        <p class="pour-tous-surtitre">JO Collection · Pour chaque personne</p>
+        <h2 id="t-pour-tous">Un cadeau pour chacun.</h2>
+        <p class="phrase-fr"><strong>Des attentions pensées pour tous, sans exception.</strong></p>
+        <p class="phrase-ht">Yon kado pou chak moun, san eksepsyon.</p>
+        <p class="petit-texte">Chez JO Collection, chacun mérite une attention particulière. Nous préparons des coffrets et sélectionnons des accessoires pour faire plaisir à toutes les personnes, quels que soient leur âge, leur style ou l’occasion.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="programmes" class="prog" aria-labelledby="t-prog">
+    <div class="wrap">
+      <div class="prog-panel">
+        <div class="prog-entete">
+          <h2 id="t-prog">Programmes</h2>
+          <span class="prog-badge">Nouveau</span>
+        </div>
+        <p class="prog-sous">Des réseaux et des avantages pensés pour les étudiants et les campus.</p>
+
+        <div class="prog-onglets" role="tablist" aria-label="Programmes JO">
+          <button class="prog-onglet" type="button" role="tab" id="onglet-campus" aria-selected="true" aria-controls="panneau-campus"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="5"/><circle cx="24" cy="9" r="4"/><circle cx="9" cy="36" r="4"/><circle cx="39" cy="36" r="4"/><path d="M24 13v6M12 33l8-6M36 33l-8-6"/></svg></span>JO Campus Network</button>
+          <button class="prog-onglet" type="button" role="tab" id="onglet-student" aria-selected="false" aria-controls="panneau-student" tabindex="-1"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="22" width="32" height="18" rx="2"/><path d="M6 15h36v7H6zM24 15v25M24 15c-4-8-12-6-9-1M24 15c4-8 12-6 9-1"/></svg></span>JO Student Privilege</button>
+        </div>
+
+        <div class="prog-panneau" role="tabpanel" id="panneau-campus" aria-labelledby="onglet-campus">
+          <div class="prog-grille">
+          <article class="prog-carte"><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="5"/><circle cx="24" cy="9" r="4"/><circle cx="9" cy="36" r="4"/><circle cx="39" cy="36" r="4"/><path d="M24 13v6M12 33l8-6M36 33l-8-6"/></svg></div>
+            <div class="prog-corps"><h3>Le réseau</h3><p>Des ambassadeurs étudiants qui représentent JO sur les campus.</p></div></article>
+          <article class="prog-carte"><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 42s13-11.5 13-22a13 13 0 0 0-26 0c0 10.5 13 22 13 22z"/><circle cx="24" cy="20" r="5"/></svg></div>
+            <div class="prog-corps"><h3>Campus pilote</h3><p>Nous commençons avec l’UNIFA.</p></div></article>
+          <a class="prog-carte prog-carte-action" href="https://wa.me/50940963583?text=Bonjour%20JO%20Collection%2C%20je%20souhaite%20rejoindre%20le%20r%C3%A9seau%20JO%20Campus%20Network."><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="19" cy="17" r="7"/><path d="M5 40c1-9 7-13 14-13s13 4 14 13"/><path d="M37 14v12M31 20h12"/></svg></div>
+            <div class="prog-corps"><h3>Rejoindre le réseau</h3><p>Sérieux·se, organisé·e, à l’aise avec les autres ?</p><span class="prog-go">Écrire sur WhatsApp</span></div></a>
+          <article class="prog-carte"><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 7 6 16l18 9 18-9z"/><path d="M6 24l18 9 18-9M6 32l18 9 18-9"/></svg></div>
+            <div class="prog-corps"><h3>Un campus à la fois</h3><p>Le réseau s’étend ensuite vers d’autres universités.</p></div></article>
+          </div>
+        </div>
+        <div class="prog-panneau" role="tabpanel" id="panneau-student" aria-labelledby="onglet-student" hidden>
+          <div class="prog-grille">
+          <article class="prog-carte"><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 14h25v20H5z"/><path d="M30 22h8l5 6v6H30z"/><circle cx="14" cy="36" r="4"/><circle cx="36" cy="36" r="4"/></svg></div>
+            <div class="prog-corps"><h3>Livraison à l’université</h3><p>Sans frais, selon les modalités confirmées.</p></div></article>
+          <article class="prog-carte"><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="11" width="38" height="26" rx="4"/><circle cx="17" cy="22" r="4"/><path d="M11 31c1-4 4-5 6-5s5 1 6 5M28 20h10M28 27h8"/></svg></div>
+            <div class="prog-corps"><h3>Carte étudiante</h3><p>Une carte étudiante valide est demandée.</p></div></article>
+          <article class="prog-carte"><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 16h28l-2 24H12z"/><path d="M17 20v-4a7 7 0 0 1 14 0v4"/></svg></div>
+            <div class="prog-corps"><h3>Commande minimale</h3><p>1 500 HTG pour profiter de l’offre.</p></div></article>
+          <a class="prog-carte prog-carte-action" href="https://wa.me/50940963583?text=Bonjour%20JO%20Collection%2C%20je%20souhaite%20profiter%20du%20JO%20Student%20Privilege."><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 38l3-8A16 16 0 1 1 18 36z"/><path d="M18 22h12M18 28h8"/></svg></div>
+            <div class="prog-corps"><h3>Profiter de l’offre</h3><p>Posez vos questions avant de commander.</p><span class="prog-go">Écrire sur WhatsApp</span></div></a>
+          </div>
+        </div>
+
+        <p class="prog-note">Les conditions de livraison, la disponibilité des produits et les modalités pratiques sont confirmées par JO COLLECTION avant chaque commande.</p>
       </div>
     </div>
   </section>
@@ -2001,6 +1962,32 @@
       minuterie = setTimeout(function(){ btn.classList.remove("defile"); }, 450);
     }, {passive:true});
   })();
+})();
+</script>
+
+<script>
+/* Programmes : pastilles (même page, aucun lien externe) */
+(function(){
+  var onglets = Array.prototype.slice.call(document.querySelectorAll(".prog-onglet"));
+  if(!onglets.length){ return; }
+  function choisir(cible, focus){
+    onglets.forEach(function(o){
+      var actif = (o === cible);
+      o.setAttribute("aria-selected", actif ? "true" : "false");
+      o.tabIndex = actif ? 0 : -1;
+      document.getElementById(o.getAttribute("aria-controls")).hidden = !actif;
+    });
+    if(focus){ cible.focus(); }
+  }
+  onglets.forEach(function(o, i){
+    o.addEventListener("click", function(){ choisir(o, false); });
+    o.addEventListener("keydown", function(e){
+      var n = null;
+      if(e.key === "ArrowRight"){ n = onglets[(i + 1) % onglets.length]; }
+      else if(e.key === "ArrowLeft"){ n = onglets[(i - 1 + onglets.length) % onglets.length]; }
+      if(n){ e.preventDefault(); choisir(n, true); }
+    });
+  });
 })();
 </script>
 </body>
