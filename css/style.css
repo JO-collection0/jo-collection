@@ -368,3 +368,230 @@
   }
   @media(hover:none){.panier-btn:hover,.hero .btn:hover{transform:none}}
   @media(prefers-reduced-motion:reduce){.panier-btn{transition:none}}
+/* =========================================
+   JO ECOSYSTEM - DESIGN
+========================================= */
+
+.ecosysteme {
+  padding: clamp(58px, 7vw, 92px) 0;
+  background: linear-gradient(
+    145deg,
+    #f8f4f0 0%,
+    #f0e9f1 54%,
+    #fffdfb 100%
+  );
+}
+
+.ecosysteme-entete {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.ecosysteme-surtitre {
+  margin: 0 0 12px;
+  color: var(--mauve-fonce);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+
+.ecosysteme h2 {
+  margin: 0 auto 14px;
+  font: 400 clamp(2rem, 4.5vw, 3.25rem)/1.12 var(--serif);
+  color: var(--nuit);
+}
+
+.ecosysteme .lead {
+  max-width: 690px;
+  margin: 0 auto;
+  color: #625665;
+  line-height: 1.75;
+}
+
+.eco-grille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.eco-carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 26px 24px 24px;
+  border: 1px solid rgba(142, 111, 168, .22);
+  border-radius: 16px;
+  background: rgba(255, 253, 251, .88);
+  box-shadow: 0 12px 32px rgba(36, 26, 43, .055);
+}
+
+.eco-numero {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  color: #cbbbd5;
+  font: italic 1.6rem var(--serif);
+}
+
+.eco-label {
+  margin: 0 0 12px;
+  color: var(--mauve-fonce);
+  font-size: .69rem;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+
+.eco-carte h3,
+.eco-recrutement h3 {
+  margin: 0 0 12px;
+  color: var(--nuit);
+  font: 400 1.65rem/1.15 var(--serif);
+}
+
+.eco-carte > p:not(.eco-label):not(.eco-slogan) {
+  margin: 0 0 14px;
+  color: #625665;
+  line-height: 1.65;
+}
+
+.eco-slogan {
+  margin: 0 0 14px;
+  color: #725486;
+  font-weight: 700;
+}
+
+.eco-liste {
+  margin: 0 0 20px;
+  padding-left: 19px;
+  color: #625665;
+  line-height: 1.6;
+  font-size: .91rem;
+}
+
+.eco-liste li + li {
+  margin-top: 6px;
+}
+
+.eco-lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 16px;
+  color: #725486;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.eco-lien:hover {
+  text-decoration: underline;
+}
+
+/* RECRUTEMENT UNIFA */
+
+.eco-recrutement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 28px;
+  align-items: center;
+  margin-top: 22px;
+  padding: clamp(24px, 4vw, 38px);
+  border-radius: 18px;
+  background: var(--nuit);
+  color: var(--creme);
+}
+
+.eco-recrutement h3 {
+  color: var(--creme);
+  font-size: clamp(1.8rem, 3vw, 2.35rem);
+}
+
+.eco-recrutement-texte > p:not(.eco-label) {
+  max-width: 760px;
+  color: #e0d6e7;
+  line-height: 1.7;
+}
+
+.eco-recrutement .eco-label {
+  color: #d9c9e6;
+}
+
+.eco-recrutement .eco-commission {
+  padding: 13px 16px;
+  border-left: 3px solid #b99acb;
+  background: rgba(255, 255, 255, .06);
+  font-size: .93rem;
+}
+
+.eco-recrutement .eco-liste {
+  color: #e0d6e7;
+}
+
+.eco-recrutement .btn {
+  margin-top: 6px;
+}
+
+.eco-recrutement-marque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border: 1px solid rgba(217, 201, 230, .35);
+  border-radius: 50%;
+  color: #e8dced;
+}
+
+.eco-recrutement-marque span {
+  font: italic 5rem/.95 var(--serif);
+}
+
+.eco-recrutement-marque small {
+  margin-top: 10px;
+  font-size: .57rem;
+  letter-spacing: .16em;
+}
+
+.eco-note {
+  margin: 18px 0 0;
+  text-align: center;
+  color: #776b7c;
+  font-size: .82rem;
+  line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .eco-grille {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .eco-carte:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .eco-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-carte:last-child {
+    grid-column: auto;
+  }
+
+  .eco-recrutement {
+    grid-template-columns: 1fr;
+  }
+
+  .eco-recrutement-marque {
+    display: none;
+  }
+
+  .eco-carte {
+    padding: 24px 21px;
+  }
+}
