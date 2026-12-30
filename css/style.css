@@ -595,3 +595,34 @@
     padding: 24px 21px;
   }
 }
+
+
+/* HEADER JO COLLECTION — finition crème & champagne */
+header.top{
+  background:rgba(248,244,240,.96);
+  border-bottom:1px solid rgba(199,173,131,.38);
+  box-shadow:0 5px 22px rgba(36,26,43,.07);
+}
+header.top .logo{color:var(--encre)}
+header.top nav a{color:#725486;font-weight:600;transition:color .2s ease}
+header.top nav a:hover,
+header.top nav a:focus-visible{color:#a88650}
+header.top .menu-toggle{
+  color:var(--encre);
+  border-color:rgba(168,134,80,.58);
+  background:rgba(255,253,251,.7);
+}
+header.top nav .lien:hover,
+header.top nav .lien:focus-visible{background:rgba(199,173,131,.13)}
+header.top .panier-btn{
+  background:#c7ad83;
+  color:#241a2b;
+  box-shadow:0 4px 14px rgba(88,66,39,.13);
+}
+header.top .panier-btn:hover{background:#d8c39f}
+@media(max-width:699px){
+  header.top nav{
+    background:rgba(248,244,240,.98);
+    border-top:1px solid rgba(199,173,131,.3);
+  }
+}
