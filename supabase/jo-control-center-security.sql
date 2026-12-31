@@ -47,6 +47,8 @@ create index if not exists jo_private_records_owner_module_created_idx
 on public.jo_private_records (owner_id, module, created_at desc);
 
 -- 2) PRODUCTS: lecture publique, écriture réservée au compte Owner.
+-- Description en créole pour la boutique bilingue (facultative pour les anciennes fiches).
+alter table public.products add column if not exists description_ht text;
 revoke all privileges on table public.products from anon, authenticated;
 grant select on table public.products to anon, authenticated;
 grant insert, update, delete on table public.products to authenticated;
