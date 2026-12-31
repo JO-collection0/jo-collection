@@ -1321,20 +1321,35 @@ footer .droits{color:#d7cbd9}
     }
     var pay = CONFIG.paiements || [];
     var zones = CONFIG.zonesLivraison || [];
-    carte("Paiement", [
-      pay.length ? "Modes de paiement : " + pay.join(", ") + "." : "Les modes de paiement vous sont communiqués sur WhatsApp.",
-      "Le montant et le paiement sont confirmés avec vous sur WhatsApp."
-    ]);
-    carte("Livraison et retrait", [
-      "Livraison ou retrait sur place, au choix au moment de la commande.",
-      zones.length ? "Zones desservies : " + zones.join(", ") + "." : "Écrivez-nous votre adresse sur WhatsApp : nous vous confirmons si nous livrons chez vous et à quel coût."
-    ]);
-    if(CONFIG.retours){ carte("Retours", [CONFIG.retours]); }
-    carte("Après votre commande", [
-      "Une fois votre message envoyé sur WhatsApp, nous vous répondons pour confirmer la commande, le montant final et le délai de livraison ou de retrait."
-    ]);
-
-    var q = [
+    if(lang === "ht"){
+      carte(t("payment_title"), [
+        pay.length ? t("payment_methods").replace("{n}", pay.join(", ")) : t("payment_whatsapp"),
+        t("payment_confirm")
+      ]);
+      carte(t("delivery_card"), [
+        t("delivery_option"),
+        zones.length ? t("delivery_zones").replace("{n}", zones.join(", ")) : t("delivery_ask")
+      ]);
+      if(CONFIG.retours){ carte(t("returns_title"), [t("returns_text")]); }
+      carte(t("after_order"), [t("after_order_text")]);
+    } else {
+      carte("Paiement", [
+        pay.length ? "Modes de paiement : " + pay.join(", ") + "." : "Les modes de paiement vous sont communiqués sur WhatsApp.",
+        "Le montant et le paiement sont confirmés avec vous sur WhatsApp."
+      ]);
+      carte("Livraison et retrait", [
+        "Livraison ou retrait sur place, au choix au moment de la commande.",
+        zones.length ? "Zones desservies : " + zones.join(", ") + "." : "Écrivez-nous votre adresse sur WhatsApp : nous vous confirmons si nous livrons chez vous et à quel coût."
+      ]);
+      if(CONFIG.retours){ carte("Retours", [CONFIG.retours]); }
+      carte("Après votre commande", [
+        "Une fois votre message envoyé sur WhatsApp, nous vous répondons pour confirmer la commande, le montant final et le délai de livraison ou de retrait."
+      ]);
+    }
+    var q = lang === "ht" ? [
+      [t("faq1q"),t("faq1a")],[t("faq2q"),t("faq2a")],[t("faq3q"),t("faq3a")],
+      [t("faq4q"),t("faq4a")],[t("faq5q"),t("faq5a")],[t("faq6q"),t("faq6a")],[t("faq7q"),t("faq7a")]
+    ] : [
       ["Comment passer commande sur le site ?", "Choisissez vos produits, ajoutez-les au panier puis ouvrez celui-ci. Appuyez sur « Passer la commande », renseignez les informations demandées et vérifiez le récapitulatif. WhatsApp s'ouvrira avec votre message préparé : appuyez sur Envoyer pour nous transmettre votre commande."],
       ["Comment savoir si un produit est encore disponible ?", "Les disponibilités affichées sur le site vous donnent une première indication. Nous vérifions les articles et les quantités avec vous au moment de confirmer la commande sur WhatsApp."],
       ["Puis-je demander un coffret personnalisé ?", "Oui. Vous pouvez nous écrire sur WhatsApp en précisant l'occasion, la personne à qui le coffret est destiné et votre budget. Nous échangerons avec vous pour imaginer une composition adaptée."],
@@ -1344,34 +1359,22 @@ footer .droits{color:#d7cbd9}
       ["Mes informations personnelles sont-elles enregistrées sur le site ?", "Non. Votre nom, votre téléphone et votre adresse servent à préparer le message de commande ; le site ne les enregistre pas. Seul le contenu de votre panier est mémorisé sur votre appareil pour vous permettre de le retrouver."]
     ];
     var f = $("faq"); f.textContent = "";
-    q.forEach(function(x){
-      var d = document.createElement("details");
-      d.appendChild(el("summary","",x[0])); d.appendChild(el("p","",x[1]));
-      f.appendChild(d);
-    });
-
-    var nr = $("noteRetour"); nr.textContent = CONFIG.retours || ""; nr.hidden = !CONFIG.retours;
-    $("aproposTexte").textContent = CONFIG.apropos;
-
+    q.forEach(function(x){ var d = document.createElement("details"); d.appendChild(el("summary","",x[0])); d.appendChild(el("p","",x[1])); f.appendChild(d); });
+    var nr = $("noteRetour"); nr.textContent = lang === "ht" ? t("returns_text") : (CONFIG.retours || ""); nr.hidden = !CONFIG.retours;
+    $("aproposTexte").textContent = lang === "ht" ? t("about_text") : CONFIG.apropos;
     var av = CONFIG.temoignages || [];
     $("temoignages").hidden = false;
     var za = $("avis"); za.textContent = "";
-    av.forEach(function(a){
-      var b = document.createElement("blockquote");
-      b.appendChild(el("p","","« " + a.texte + " »")); b.appendChild(el("cite","","— " + a.nom));
-      za.appendChild(b);
-    });
+    av.forEach(function(a){ var b = document.createElement("blockquote"); b.appendChild(el("p","","« " + a.texte + " »")); b.appendChild(el("cite","","— " + a.nom)); za.appendChild(b); });
     if(!av.length){
-      var invitation=el("p","avis-invitation","Vous avez déjà commandé chez JO Collection ? Votre avis nous aide à nous améliorer et à inspirer d'autres clients. ");
-      var lienAvis=el("a","","Partagez votre expérience sur WhatsApp");
-      lienAvis.href="https://wa.me/"+encodeURIComponent(CONFIG.whatsapp)+"?text="+encodeURIComponent("Bonjour JO Collection, je souhaite partager mon avis sur ma commande : ");
+      var invitation=el("p","avis-invitation",lang === "ht" ? "Ou te deja pase kòmand lakay JO Collection? Opinyon ou ede nou amelyore epi enspire lòt kliyan. " : "Vous avez déjà commandé chez JO Collection ? Votre avis nous aide à nous améliorer et à inspirer d'autres clients. ");
+      var lienAvis=el("a","",lang === "ht" ? "Pataje eksperyans ou sou WhatsApp" : "Partagez votre expérience sur WhatsApp");
+      lienAvis.href="https://wa.me/"+encodeURIComponent(CONFIG.whatsapp)+"?text="+encodeURIComponent(lang === "ht" ? "Bonjou JO Collection, mwen ta renmen pataje opinyon mwen sou kòmand mwen an : " : "Bonjour JO Collection, je souhaite partager mon avis sur ma commande : ");
       lienExterne(lienAvis); invitation.appendChild(lienAvis); za.appendChild(invitation);
     }
-
     var dl = $("delaiRep");
-    if(CONFIG.delaiReponse){ dl.textContent = "Nous répondons en général " + CONFIG.delaiReponse + "."; dl.hidden = false; } else { dl.hidden = true; }
-
-    var msgSurMesure = ["Bonjour JO Collection, je souhaite un coffret sur mesure.", "Pour qui :", "Occasion :", "Budget :"].join("\n");
+    if(CONFIG.delaiReponse){ dl.textContent = (lang === "ht" ? "An jeneral, nou reponn " : "Nous répondons en général ") + CONFIG.delaiReponse + "."; dl.hidden = false; } else { dl.hidden = true; }
+    var msgSurMesure = lang === "ht" ? ["Bonjou JO Collection, mwen ta renmen yon bwat kado sou mezi.", "Pou kiyès :", "Okazyon :", "Bidjè :"].join("\n") : ["Bonjour JO Collection, je souhaite un coffret sur mesure.", "Pour qui :", "Occasion :", "Budget :"].join("\n");
     $("surMesure").href = "https://wa.me/" + encodeURIComponent(CONFIG.whatsapp) + "?text=" + encodeURIComponent(msgSurMesure);
     lienExterne($("surMesure"));
   }
