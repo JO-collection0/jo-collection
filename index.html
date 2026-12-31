@@ -160,6 +160,11 @@
   .galerie-grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .galerie-item{display:block;overflow:hidden;border-radius:12px;aspect-ratio:1;background:#e5dbe9}
   .galerie-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  figure.galerie-item{height:auto;aspect-ratio:auto;margin:0;background:transparent;overflow:visible}
+  figure.galerie-item img{height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
+  .galerie-legende{display:grid;gap:4px;padding:9px 3px 2px;color:#49364f;font-size:.86rem;line-height:1.45}
+  .galerie-legende strong{font-weight:700}
+  .galerie-legende span{color:#625665}
   .galerie-item:hover img{transform:scale(1.045)}
   .galerie-vide{padding:22px;border:1px dashed #bba9c8;border-radius:12px;color:#5d4f68}
   .avis-invitation{margin-top:22px;padding:18px 20px;border-radius:12px;background:#f6f2ee;color:#5d4f68}
@@ -1087,7 +1092,7 @@ footer .droits{color:#d7cbd9}
       faq5q:"Kijan JO PERSONAL SHOPPER fonksyone?", faq5a:"Voye non pwodwi a, yon foto oswa yon lyen, ansanm ak bidjè ou. JO Collection ap verifye si li disponib, epi l ap kominike pri a ak delè li estime a anvan ou deside kontinye.",
       faq6q:"Kijan mwen ka pwofite JO Student Privilege?", faq6a:"Òf la fèt pou etidyan. Prezante kat etidyan ou epi fè yon kòmand minimòm 1 500 HTG pou benefisye livrezon gratis sou kanpis la, sèlman kote sèvis livrezon an disponib.",
       faq7q:"Èske sit la anrejistre enfòmasyon pèsonèl mwen?", faq7a:"Non. Non ou, telefòn ou ak adrès ou sèvi pou prepare mesaj kòmand lan; sit la pa anrejistre yo. Se sèlman kontni panye a ki rete sou aparèy ou pou ou ka jwenn li ankò.",
-      reviews_title:"Opinyon kliyan nou yo", gallery_title:"Linivè JO Collection", gallery_lead:"Dekouvri ide kado ak bèl atansyon sou paj Instagram nou an.", gallery_cta:"Dekouvri Instagram nou an", dlg_add:"Ajoute nan panye a", stock_more:"Gen sèlman {n} ki rete", fav_remove:"Retire nan favori yo", fav_add:"Ajoute nan favori yo", loading_products:"Pwodwi yo ap chaje…", load_error:"Nou pa kapab chaje pwodwi yo kounye a. Rafrechi paj la oswa ekri nou sou WhatsApp.", stock_max:"Kantite maksimòm ki disponib"
+      reviews_title:"Opinyon kliyan nou yo", gallery_title:"Linivè JO Collection", gallery_lead:"Dekouvri JO COLLECTION atravè kreyasyon nou yo, anbalaj nou yo ak bèl moman nou pataje ak kliyan nou yo.", gallery_cta:"Dekouvri Instagram nou an", dlg_add:"Ajoute nan panye a", stock_more:"Gen sèlman {n} ki rete", fav_remove:"Retire nan favori yo", fav_add:"Ajoute nan favori yo", loading_products:"Pwodwi yo ap chaje…", load_error:"Nou pa kapab chaje pwodwi yo kounye a. Rafrechi paj la oswa ekri nou sou WhatsApp.", stock_max:"Kantite maksimòm ki disponib"
     }
   };
   var lang = "fr";
@@ -1615,22 +1620,46 @@ footer .droits{color:#d7cbd9}
   }
   function allerA(id){ fermerTiroir(false); $(id).scrollIntoView({behavior:"smooth"}); }
 
-  /* galerie : utilise les photos déjà publiées dans la boutique, sans inventer de contenu Instagram */
+  /* Galerie JO : seules les photos choisies et publiées par le Owner sont affichées. */
+  var photosJO = [];
+  function urlPhotoGalerie(path){
+    var base=CONFIG.supabaseUrl;
+    while(base.charAt(base.length-1)==="/") base=base.slice(0,-1);
+    return base + "/storage/v1/object/public/jo-gallery/" + String(path||"").split("/").map(encodeURIComponent).join("/");
+  }
   function dessinerGalerieInstagram(){
     var zone=$("galeriePhotos"); zone.textContent="";
-    var photos=PRODUITS.filter(function(p){return !!p.image;}).slice(0,8);
-    if(!photos.length){
-      zone.appendChild(el("p","galerie-vide",lang === "ht" ? "Foto kreyasyon nou yo ap parèt isit la pandan n ap pibliye yo nan boutik la." : "Les photos de nos créations apparaîtront ici au fur et à mesure de leur publication dans la boutique."));
+    if(!photosJO.length){
+      zone.appendChild(el("p","galerie-vide",lang === "ht" ? "Foto JO COLLECTION chwazi yo ap parèt isit la byento." : "Les photos sélectionnées par JO COLLECTION apparaîtront ici prochainement."));
     } else {
-      photos.forEach(function(p){
-        var a=el("a","galerie-item"); a.href="#produits"; a.setAttribute("aria-label","Découvrir "+p.nom);
-        photoFiligrane(p.image, p.nom, a, "carte");
-        a.addEventListener("click",function(){modeFavoris=false;majCompteurFavoris();dessinerGrille();});
-        zone.appendChild(a);
+      photosJO.slice(0,12).forEach(function(p){
+        var figure=el("figure","galerie-item");
+        var img=document.createElement("img");
+        img.src=urlPhotoGalerie(p.image_path);
+        img.alt=texteCourt(p.title,120) || texteCourt(p.caption,180) || "JO COLLECTION";
+        img.loading="lazy"; img.decoding="async"; figure.appendChild(img);
+        if(p.title || p.caption){
+          var caption=el("figcaption","galerie-legende");
+          if(p.title) caption.appendChild(el("strong","",texteCourt(p.title,120)));
+          if(p.caption) caption.appendChild(el("span","",texteCourt(p.caption,400)));
+          figure.appendChild(caption);
+        }
+        zone.appendChild(figure);
       });
     }
     var insta=$("voirInstagram"); insta.href=urlInstagram(); lienExterne(insta);
   }
+  function chargerGalerieJO(){
+    if(!supabaseActif()) return Promise.resolve();
+    var base=CONFIG.supabaseUrl;
+    while(base.charAt(base.length-1)==="/") base=base.slice(0,-1);
+    var url=base+"/rest/v1/jo_gallery_items?select=id,image_path,title,caption,sort_order&is_published=eq.true&order=sort_order.asc,created_at.desc";
+    return fetch(url,{headers:{apikey:CONFIG.supabaseCle,Accept:"application/json"}})
+      .then(function(r){if(!r.ok) throw new Error("HTTP "+r.status);return r.json();})
+      .then(function(rows){photosJO=Array.isArray(rows)?rows.slice(0,12):[];dessinerGalerieInstagram();})
+      .catch(function(err){console.warn("Galerie JO indisponible :",err);dessinerGalerieInstagram();});
+  }
+  chargerGalerieJO();
 
   /* contact */
   function dessinerContacts(){
