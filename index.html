@@ -1087,7 +1087,7 @@ footer .droits{color:#d7cbd9}
       faq5q:"Kijan JO PERSONAL SHOPPER fonksyone?", faq5a:"Voye non pwodwi a, yon foto oswa yon lyen, ansanm ak bidjè ou. JO Collection ap verifye si li disponib, epi l ap kominike pri a ak delè li estime a anvan ou deside kontinye.",
       faq6q:"Kijan mwen ka pwofite JO Student Privilege?", faq6a:"Òf la fèt pou etidyan. Prezante kat etidyan ou epi fè yon kòmand minimòm 1 500 HTG pou benefisye livrezon gratis sou kanpis la, sèlman kote sèvis livrezon an disponib.",
       faq7q:"Èske sit la anrejistre enfòmasyon pèsonèl mwen?", faq7a:"Non. Non ou, telefòn ou ak adrès ou sèvi pou prepare mesaj kòmand lan; sit la pa anrejistre yo. Se sèlman kontni panye a ki rete sou aparèy ou pou ou ka jwenn li ankò.",
-      reviews_title:"Opinyon kliyan nou yo", gallery_title:"Linivè JO Collection", gallery_lead:"Dekouvri ide kado ak bèl atansyon sou paj Instagram nou an.", gallery_cta:"Dekouvri Instagram nou an", dlg_add:"Ajoute nan panye a"
+      reviews_title:"Opinyon kliyan nou yo", gallery_title:"Linivè JO Collection", gallery_lead:"Dekouvri ide kado ak bèl atansyon sou paj Instagram nou an.", gallery_cta:"Dekouvri Instagram nou an", dlg_add:"Ajoute nan panye a", stock_more:"Gen sèlman {n} ki rete", fav_remove:"Retire nan favori yo", fav_add:"Ajoute nan favori yo", loading_products:"Pwodwi yo ap chaje…", load_error:"Nou pa kapab chaje pwodwi yo kounye a. Rafrechi paj la oswa ekri nou sou WhatsApp.", stock_max:"Kantite maksimòm ki disponib"
     }
   };
   var lang = "fr";
@@ -1503,10 +1503,10 @@ footer .droits{color:#d7cbd9}
     if(!liste.length){ g.appendChild(el("p","vide-msg", etatProduits==="chargement" ? "Chargement des produits…" : (etatProduits==="erreur" ? "Impossible de charger les produits pour le moment. Rafraîchissez la page ou écrivez-nous sur WhatsApp." : t("aucun")))); return; }
     liste.forEach(function(p){
       var art = el("article","produit");
-      var fav = el("button","favori-btn",estFavori(p.id)?"♥":"♡"); fav.type="button"; fav.setAttribute("aria-pressed",estFavori(p.id)?"true":"false"); fav.setAttribute("aria-label",estFavori(p.id)?"Retirer "+p.nom+" des favoris":"Ajouter "+p.nom+" aux favoris");
+      var fav = el("button","favori-btn",estFavori(p.id)?"♥":"♡"); fav.type="button"; fav.setAttribute("aria-pressed",estFavori(p.id)?"true":"false"); fav.setAttribute("aria-label",estFavori(p.id)?(lang === "ht" ? "Retire "+p.nom+" nan favori yo" : "Retirer "+p.nom+" des favoris"):(lang === "ht" ? "Ajoute "+p.nom+" nan favori yo" : "Ajouter "+p.nom+" aux favoris"));
       fav.addEventListener("click",function(){basculerFavori(p.id);});
       art.appendChild(fav);
-      var ph = el("button","photo photo-btn"); ph.type="button"; ph.setAttribute("aria-label","Voir le détail : "+p.nom);
+      var ph = el("button","photo photo-btn"); ph.type="button"; ph.setAttribute("aria-label",(lang === "ht" ? "Gade detay : " : "Voir le détail : ")+p.nom);
       ph.addEventListener("click", function(){ ouvrirProduit(p); });
       if(p.image){ photoFiligrane(p.image, p.nom, ph, "carte"); }
       else { ph.appendChild(el("span","vide","JO")); }
@@ -1516,7 +1516,7 @@ footer .droits{color:#d7cbd9}
       hb.addEventListener("click", function(){ ouvrirProduit(p); });
       h3.appendChild(hb); art.appendChild(h3);
       art.appendChild(el("p","contenu",(p.contenu && (p.contenu[lang] || p.contenu.fr)) || ""));
-      if(stockBas(p)){ art.appendChild(el("p","stock-bas","Plus que " + p.quantite + " en stock")); }
+      if(stockBas(p)){ art.appendChild(el("p","stock-bas",lang === "ht" ? "Gen sèlman " + p.quantite + " ki rete" : "Plus que " + p.quantite + " en stock")); }
       var l = el("div","ligne");
       var droite = el("span","prix"); remplirPrix(droite, p);
       l.appendChild(droite);
@@ -1567,7 +1567,7 @@ footer .droits{color:#d7cbd9}
     var plus = el("button","","+"); plus.type="button"; plus.setAttribute("aria-label",tf("aria_plus",p.nom)); plus.setAttribute("data-k",id+":plus");
     moins.addEventListener("click", function(){ changer(id,-1); });
     plus.addEventListener("click", function(){ changer(id,1); });
-    if(q >= maxQte(p)){ plus.disabled = true; if(p.quantite > 0){ nom.appendChild(el("small","","Maximum disponible")); } }
+    if(q >= maxQte(p)){ plus.disabled = true; if(p.quantite > 0){ nom.appendChild(el("small","",lang === "ht" ? "Kantite maksimòm ki disponib" : "Maximum disponible")); } }
     qd.appendChild(moins); qd.appendChild(el("span","",String(q))); qd.appendChild(plus);
     var rt = el("button","retirer",t("retirer")); rt.type="button"; rt.setAttribute("aria-label",tf("aria_retirer_prod",p.nom)); rt.setAttribute("data-k",id+":rm");
     rt.addEventListener("click", function(){ retirer(id); });
@@ -1675,7 +1675,7 @@ footer .droits{color:#d7cbd9}
   var donneesCmd = null;
   function afficherEtape(n){
     $("etape1").hidden = n !== 1; $("etape2").hidden = n !== 2;
-    $("etapeLabel").textContent = "Étape " + n + " sur 2";
+    $("etapeLabel").textContent = lang === "ht" ? "Etap " + n + " sou 2" : "Étape " + n + " sur 2";
     $("dlgCommande").scrollTop = 0;
   }
   function ouvrirCommande(){
@@ -1819,7 +1819,12 @@ footer .droits{color:#d7cbd9}
     if(fr) fr.setAttribute("aria-pressed", String(lang === "fr"));
     if(ht) ht.setAttribute("aria-pressed", String(lang === "ht"));
     var nodes = document.querySelectorAll("[data-i18n]");
-    for(var i=0;i<nodes.length;i++){ var k = nodes[i].getAttribute("data-i18n"); if(T[lang][k]!==undefined) nodes[i].textContent = T[lang][k]; }
+    for(var i=0;i<nodes.length;i++){
+      var k = nodes[i].getAttribute("data-i18n");
+      if(!nodes[i].hasAttribute("data-i18n-fr")) nodes[i].setAttribute("data-i18n-fr", nodes[i].textContent);
+      var value = lang === "fr" ? nodes[i].getAttribute("data-i18n-fr") : T.ht[k];
+      if(value !== undefined && value !== null) nodes[i].textContent = value;
+    }
     $("erreur").textContent = "";
     dessinerVolets(); dessinerFiltres(); dessinerGrille(); dessinerContacts(); dessinerInfosSite(); majPanier(); majCompteurFavoris(); dessinerGalerieInstagram();
   }
