@@ -1755,7 +1755,7 @@ footer .droits{color:#d7cbd9}
 
   /* ---- JO SPECIAL MOMENTS : calendrier automatique haïtien + international ----
      Aperçu : ?saison=noel, nouvelan, independance, valentin, femmes, travail,
-     terre, carnaval, paques, meres, drapeau, enfants, peres, boiscaiman,
+     carnaval, paques, meres, drapeau, enfants, peres, boiscaiman,
      enseignants, halloween, dessalines, vertieres, blackfriday, cybermonday, aucune.
      Test de date : ?date=2027-02-10. En production, aucune intervention manuelle requise. */
   var ICONES = {
@@ -1777,7 +1777,6 @@ footer .droits{color:#d7cbd9}
     drapeau:{ fond:"linear-gradient(180deg,#0a2aa8 0%,#00209f 100%)", fg:"#fff", rayure:true, btn:"#ffffff", btnfg:"#00209f", msg:"Bonne Fête du Drapeau ! Fiers d'être Haïtiens.", cta:"Voir les cadeaux", occasion:"Fête du Drapeau", icones:["drapeau"], etoile:"#6f8cff", guirlande:"fanions", flags:["#00209f","#d21034","#ffffff"] },
      independance:{ fond:"linear-gradient(120deg,#082b86 0%,#153b9c 50%,#a91d39 100%)", fg:"#fff", trait:"rgba(255,255,255,.35)", btn:"#fff", btnfg:"#17347f", msg:"1er janvier — Bonne fête de l'Indépendance ! Liberté, fierté et espoir.", cta:"Découvrir la boutique", occasion:"Fête de l'Indépendance", icones:["drapeau","etoile"], etoile:"#f2c14e", guirlande:"fanions", flags:["#00209f","#ffffff","#d21034"], particules:"confettis", couleurs:["#00209f","#ffffff","#d21034","#f2c14e"] },
      travail:{ fond:"linear-gradient(120deg,#315a49 0%,#557b62 100%)", fg:"#fff", btn:"#f7e6bd", btnfg:"#315a49", msg:"1er mai — Hommage au travail et à celles et ceux qui font avancer nos communautés.", cta:"Voir nos sélections", occasion:"Fête du Travail", icones:["fleur","etoile"], etoile:"#f7e6bd", guirlande:"fleurs", particules:"petales", couleurs:["#f7e6bd","#d8e9d6","#ffffff"] },
-     terre:{ fond:"linear-gradient(120deg,#174c43 0%,#367b62 100%)", fg:"#fff", btn:"#d9edc2", btnfg:"#174c43", msg:"Journée de la Terre — célébrons la beauté de notre planète.", cta:"Découvrir la boutique", occasion:"Journée de la Terre", icones:["fleur","etoile"], etoile:"#d9edc2", guirlande:"fleurs", particules:"petales", couleurs:["#d9edc2","#9bd6a6","#ffffff"] },
      enfants:{ fond:"linear-gradient(120deg,#3972a0 0%,#7a9fbd 100%)", fg:"#fff", btn:"#fff0c9", btnfg:"#315b80", msg:"Une pensée toute spéciale pour les enfants : que chaque sourire ait sa place.", cta:"Voir les petites attentions", occasion:"Fête des enfants", icones:["etoile","coeur"], etoile:"#fff0c9", guirlande:"dore", particules:"confettis", couleurs:["#fff0c9","#ffd0dc","#bfe8ff"] },
      peres:{ fond:"linear-gradient(120deg,#344b63 0%,#617b91 100%)", fg:"#fff", btn:"#e7d7b8", btnfg:"#344b63", msg:"Fête des pères — une attention sincère pour lui dire merci.", cta:"Idées cadeaux", occasion:"Fête des pères", icones:["etoile","cadeau"], etoile:"#e7d7b8", guirlande:"dore", particules:"confettis", couleurs:["#e7d7b8","#ffffff","#b8d1e3"] },
      boiscaiman:{ fond:"linear-gradient(120deg,#164b38 0%,#397b58 100%)", fg:"#fff", btn:"#f4dfaa", btnfg:"#164b38", msg:"14 août — mémoire, courage et héritage. Honneur à Bois-Caïman.", cta:"Découvrir la boutique", occasion:"Bois-Caïman", icones:["etoile","fleur"], etoile:"#f4dfaa", guirlande:"fleurs", particules:"petales", couleurs:["#f4dfaa","#d6ebd9","#ffffff"] },
@@ -1786,7 +1785,6 @@ footer .droits{color:#d7cbd9}
      dessalines:{ fond:"linear-gradient(120deg,#092d88 0%,#a91d39 100%)", fg:"#fff", btn:"#fff", btnfg:"#17347f", msg:"17 octobre — mémoire de Jean-Jacques Dessalines et de notre histoire.", cta:"Découvrir la boutique", occasion:"Commémoration de Dessalines", icones:["drapeau","etoile"], etoile:"#f2c14e", guirlande:"fanions", flags:["#00209f","#ffffff","#d21034"] },
      vertieres:{ fond:"linear-gradient(120deg,#092d88 0%,#a91d39 100%)", fg:"#fff", btn:"#fff", btnfg:"#17347f", msg:"18 novembre — souvenir de Vertières, symbole de courage et de liberté.", cta:"Découvrir la boutique", occasion:"Bataille de Vertières", icones:["drapeau","etoile"], etoile:"#f2c14e", guirlande:"fanions", flags:["#00209f","#ffffff","#d21034"] },
      blackfriday:{ fond:"linear-gradient(120deg,#302333 0%,#51445b 100%)", fg:"#fff", btn:"#d8bd91", btnfg:"#302333", msg:"Black Friday — découvrez les sélections du moment chez JO COLLECTION.", cta:"Explorer les sélections", occasion:"Black Friday", icones:["etoile","cadeau"], etoile:"#d8bd91", guirlande:"dore", particules:"confettis", couleurs:["#d8bd91","#ffffff","#c8b9d7"] },
-     cybermonday:{ fond:"linear-gradient(120deg,#18304b 0%,#355d7d 100%)", fg:"#fff", btn:"#d8eaff", btnfg:"#18304b", msg:"Cyber Monday — prolongez vos découvertes en ligne avec JO COLLECTION.", cta:"Voir la boutique", occasion:"Cyber Monday", icones:["etoile","cadeau"], etoile:"#d8eaff", guirlande:"dore", particules:"confettis", couleurs:["#d8eaff","#ffffff","#d8bd91"] }
    };
 
   /* --- dessin des guirlandes (SVG généré selon la largeur de l'écran) --- */
@@ -1941,7 +1939,6 @@ footer .droits{color:#d7cbd9}
       { id:"femmes", debut:new Date(an,2,1), fin:new Date(an,2,8) },
       { id:"carnaval", debut:plusJours(p,-56), fin:plusJours(p,-47) },
       { id:"paques", debut:plusJours(p,-7), fin:plusJours(p,1) },
-      { id:"terre", debut:new Date(an,3,22), fin:new Date(an,3,22) },
       { id:"travail", debut:new Date(an,4,1), fin:new Date(an,4,1) },
       { id:"drapeau", debut:new Date(an,4,10), fin:new Date(an,4,18) },
       { id:"meres", debut:plusJours(dm,-14), fin:dm },
@@ -1953,7 +1950,6 @@ footer .droits{color:#d7cbd9}
       { id:"halloween", debut:new Date(an,9,25), fin:new Date(an,9,31) },
       { id:"vertieres", debut:new Date(an,10,18), fin:new Date(an,10,18) },
       { id:"blackfriday", debut:bf, fin:bf },
-      { id:"cybermonday", debut:plusJours(bf,3), fin:plusJours(bf,3) },
       { id:"noel", debut:new Date(an,11,1), fin:new Date(an,11,26) }
     ];
   }
