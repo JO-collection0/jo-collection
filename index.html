@@ -1241,10 +1241,10 @@ footer .droits{color:#d7cbd9}
     afficher(photos[0] || "");
     $("dlgNom").textContent = p.nom;
     remplirPrix($("dlgPrix"), p);
-    $("dlgContenu").textContent = p.contenu[lang];
+    $("dlgContenu").textContent = (p.contenu && (p.contenu[lang] || p.contenu.fr)) || "";
     var det = $("dlgDetails"); det.textContent = "";
     if(p.details){ det.appendChild(el("p","",p.details)); }
-    if(p.dimensions){ det.appendChild(el("p","","Dimensions : " + p.dimensions)); }
+    if(p.dimensions){ det.appendChild(el("p","",(lang === "ht" ? "Dimansyon : " : "Dimensions : ") + p.dimensions)); }
     if(stockBas(p)){ det.appendChild(el("p","stock-bas","Plus que " + p.quantite + " en stock")); }
     var b = $("dlgAjouter");
     b.disabled = !p.stock;
@@ -1274,14 +1274,14 @@ footer .droits{color:#d7cbd9}
   function majBoutonDlg(p, etat, animer){
     var b = $("dlgAjouter"), q = panier[p.id] || 0;
     b.textContent = "";
-    if(!p.stock){ b.textContent = "Épuisé"; return; }
-    b.appendChild(el("span","", etat === "ajoute" ? "Ajouté au panier" : (etat === "max" ? "Stock maximum atteint" : "Ajouter au panier")));
+    if(!p.stock){ b.textContent = t("epuise"); return; }
+    b.appendChild(el("span","", etat === "ajoute" ? (lang === "ht" ? "Ajoute nan panye a" : "Ajouté au panier") : (etat === "max" ? (lang === "ht" ? t("stock_max") : "Stock maximum atteint") : (lang === "ht" ? t("dlg_add") : "Ajouter au panier"))));
     if(q > 0){
       var pa = el("span","pastille","×" + q); pa.setAttribute("aria-hidden","true");
       if(animer){ pa.classList.add("pop"); }
       b.appendChild(pa);
     }
-    b.setAttribute("aria-label", "Ajouter au panier" + (q > 0 ? " — déjà " + q + " dans le panier" : ""));
+    b.setAttribute("aria-label", (lang === "ht" ? t("dlg_add") : "Ajouter au panier") + (q > 0 ? (lang === "ht" ? " — deja " + q + " nan panye a" : " — déjà " + q + " dans le panier") : ""));
   }
   function majPastilles(){
     var bs = document.querySelectorAll(".ajouter[data-pid]");
@@ -1500,7 +1500,7 @@ footer .droits{color:#d7cbd9}
   function dessinerGrille(){
     var g = $("grille"); g.textContent = "";
     var liste = PRODUITS.filter(function(p){ return (modeFavoris ? estFavori(p.id) : enVolet(p)) && (modeFavoris || ((categorie==="all" || p.cat===categorie) && (occasion==="all" || (p.occasions||[]).indexOf(occasion)>=0))); });
-    if(!liste.length){ g.appendChild(el("p","vide-msg", etatProduits==="chargement" ? "Chargement des produits…" : (etatProduits==="erreur" ? "Impossible de charger les produits pour le moment. Rafraîchissez la page ou écrivez-nous sur WhatsApp." : t("aucun")))); return; }
+    if(!liste.length){ g.appendChild(el("p","vide-msg", etatProduits==="chargement" ? (lang === "ht" ? "Pwodwi yo ap chaje…" : "Chargement des produits…") : (etatProduits==="erreur" ? (lang === "ht" ? "Nou pa kapab chaje pwodwi yo kounye a. Rafrechi paj la oswa ekri nou sou WhatsApp." : "Impossible de charger les produits pour le moment. Rafraîchissez la page ou écrivez-nous sur WhatsApp.") : t("aucun")))); return; }
     liste.forEach(function(p){
       var art = el("article","produit");
       var fav = el("button","favori-btn",estFavori(p.id)?"♥":"♡"); fav.type="button"; fav.setAttribute("aria-pressed",estFavori(p.id)?"true":"false"); fav.setAttribute("aria-label",estFavori(p.id)?(lang === "ht" ? "Retire "+p.nom+" nan favori yo" : "Retirer "+p.nom+" des favoris"):(lang === "ht" ? "Ajoute "+p.nom+" nan favori yo" : "Ajouter "+p.nom+" aux favoris"));
@@ -1620,7 +1620,7 @@ footer .droits{color:#d7cbd9}
     var zone=$("galeriePhotos"); zone.textContent="";
     var photos=PRODUITS.filter(function(p){return !!p.image;}).slice(0,8);
     if(!photos.length){
-      zone.appendChild(el("p","galerie-vide","Les photos de nos créations apparaîtront ici au fur et à mesure de leur publication dans la boutique."));
+      zone.appendChild(el("p","galerie-vide",lang === "ht" ? "Foto kreyasyon nou yo ap parèt isit la pandan n ap pibliye yo nan boutik la." : "Les photos de nos créations apparaîtront ici au fur et à mesure de leur publication dans la boutique."));
     } else {
       photos.forEach(function(p){
         var a=el("a","galerie-item"); a.href="#produits"; a.setAttribute("aria-label","Découvrir "+p.nom);
@@ -1694,7 +1694,7 @@ footer .droits{color:#d7cbd9}
       ul.appendChild(li);
     });
     $("recapTotal").textContent = fmt(totalPanier());
-    $("fraisInfo").textContent = donneesCmd.retrait ? "Retrait sur place : pas de frais de livraison." : "Frais de livraison éventuels non inclus : nous les confirmons avec vous sur WhatsApp.";
+    $("fraisInfo").textContent = donneesCmd.retrait ? (lang === "ht" ? "Vin pran sou plas: pa gen frè livrezon." : "Retrait sur place : pas de frais de livraison.") : (lang === "ht" ? "Frè livrezon ki ka genyen yo poko ladan l: n ap konfime yo avèk ou sou WhatsApp." : "Frais de livraison éventuels non inclus : nous les confirmons avec vous sur WhatsApp.");
     var dl = $("recapInfos"); dl.textContent = "";
     function info(k, v){ dl.appendChild(el("dt","",k)); dl.appendChild(el("dd","",v)); }
     info("Nom", donneesCmd.nom); info("Téléphone", donneesCmd.tel); info("Réception", donneesCmd.mode);
