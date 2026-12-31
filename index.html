@@ -778,22 +778,22 @@ footer .droits{color:#d7cbd9}
         <h2 id="t-apropos" data-i18n="about_title">À propos de JO Collection</h2>
         <p id="aproposTexte"></p>
       </div>
-      <p class="slogan-grand">Une petite boîte, beaucoup de sens</p>
+      <p class="slogan-grand" data-i18n="slogan">Une petite boîte, beaucoup de sens</p>
     </div>
   </section>
 
   <section id="temoignages" aria-labelledby="t-temoignages" hidden>
     <div class="wrap">
-      <h2 id="t-temoignages">Avis de nos clients</h2>
+      <h2 id="t-temoignages" data-i18n="reviews_title">Avis de nos clients</h2>
       <div class="avis" id="avis"></div>
     </div>
   </section>
   <section id="galerieInstagram" class="galerie-joc" aria-labelledby="t-galerie">
     <div class="wrap">
-      <h2 id="t-galerie">L'univers JO Collection</h2>
-      <p class="lead">Des idées cadeaux et de jolies attentions à découvrir sur notre Instagram.</p>
+      <h2 id="t-galerie" data-i18n="gallery_title">L'univers JO Collection</h2>
+      <p class="lead" data-i18n="gallery_lead">Des idées cadeaux et de jolies attentions à découvrir sur notre Instagram.</p>
       <div class="galerie-grille" id="galeriePhotos"></div>
-      <p style="margin:22px 0 0"><a class="btn btn-mauve" id="voirInstagram" href="#">Découvrir notre Instagram</a></p>
+      <p style="margin:22px 0 0"><a class="btn btn-mauve" id="voirInstagram" href="#"><span data-i18n="gallery_cta">Découvrir notre Instagram</span></a></p>
     </div>
   </section>
 
@@ -811,7 +811,7 @@ footer .droits{color:#d7cbd9}
   <div class="wrap">
     <span>© <span id="annee"></span> JO Collection</span>
     <span data-i18n="pied">Une petite boîte, beaucoup de sens</span>
-    <button class="lien-pied" id="ouvrirConf" type="button">Confidentialité</button>
+    <button class="lien-pied" id="ouvrirConf" type="button" data-i18n="privacy">Confidentialité</button>
     <p class="droits" data-i18n="droits">Tous droits réservés. Le logo, les photos, les textes et le contenu de ce site ne peuvent être copiés ni réutilisés sans l'autorisation écrite de JO Collection.</p>
   </div>
 </footer>
@@ -820,31 +820,31 @@ footer .droits{color:#d7cbd9}
   <div class="dlg-tete dlg-tete-cmd"><p class="etape-label" id="etapeLabel">Étape 1 sur 2</p><button class="fermer" type="button" data-fermer aria-label="Fermer">&times;</button></div>
   <div class="dlg-corps">
     <div id="etape1">
-      <h2 id="t-cmd">Vos informations</h2>
-      <p class="intro-dlg">Dites-nous comment recevoir votre commande. Rien n'est envoyé tant que vous n'avez pas confirmé à l'étape suivante.</p>
+      <h2 id="t-cmd" data-i18n="order_info">Vos informations</h2>
+      <p class="intro-dlg" data-i18n="order_intro">Dites-nous comment recevoir votre commande. Rien n'est envoyé tant que vous n'avez pas confirmé à l'étape suivante.</p>
       <form id="formCmd" novalidate autocomplete="on">
-        <label for="nom">Nom complet</label>
+        <label for="nom" data-i18n="f_nom">Nom complet</label>
         <input id="nom" name="nom" type="text" maxlength="80" autocomplete="name" required>
-        <label for="tel">Téléphone (WhatsApp de préférence)</label>
+        <label for="tel" data-i18n="f_tel">Téléphone (WhatsApp de préférence)</label>
         <input id="tel" name="tel" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" required>
-        <label for="modeReception">Mode de réception</label>
+        <label for="modeReception" data-i18n="f_mode">Mode de réception</label>
         <select id="modeReception" name="livraison">
-          <option value="Livraison">Livraison</option>
-          <option value="Retrait">Retrait sur place</option>
+          <option value="Livraison" data-i18n="f_livraison">Livraison</option>
+          <option value="Retrait" data-i18n="f_retrait">Retrait sur place</option>
         </select>
-        <label for="adresse">Adresse de livraison</label>
+        <label for="adresse" data-i18n="f_adresse">Adresse de livraison</label>
         <input id="adresse" name="adresse" type="text" maxlength="160" autocomplete="street-address">
-        <label for="message">Message ou carte à joindre (facultatif)</label>
+        <label for="message" data-i18n="f_message">Message ou carte à joindre (facultatif)</label>
         <textarea id="message" name="message" maxlength="300"></textarea>
-        <div class="hp" aria-hidden="true"><label for="site">Ne pas remplir</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="hp" aria-hidden="true"><label for="site" data-i18n="f_hp">Ne pas remplir</label><input id="site" name="site" type="text" tabindex="-1" autocomplete="off"></div>
         <div class="erreur" id="erreur" role="alert"></div>
-        <button class="btn btn-nuit btn-plein" type="submit">Continuer</button>
-        <button class="lien-bouton" type="button" id="retourPanier">Modifier mon panier</button>
+        <button class="btn btn-nuit btn-plein" type="submit" data-i18n="continue">Continuer</button>
+        <button class="lien-bouton" type="button" id="retourPanier" data-i18n="edit_cart">Modifier mon panier</button>
       </form>
     </div>
     <div id="etape2" hidden>
-      <h2 id="t-cmd2">Confirmez votre commande</h2>
-      <p class="intro-dlg">Ce sont bien les produits que vous voulez acheter ?</p>
+      <h2 id="t-cmd2" data-i18n="confirm_order">Confirmez votre commande</h2>
+      <p class="intro-dlg" data-i18n="confirm_intro">Ce sont bien les produits que vous voulez acheter ?</p>
       <p class="avis-stock" id="avisStock" role="status" hidden></p>
       <ul class="recap-liste" id="recapListe"></ul>
       <div class="total"><span>Total</span><strong id="recapTotal">0</strong></div>
@@ -852,8 +852,8 @@ footer .droits{color:#d7cbd9}
       <dl class="recap-infos" id="recapInfos"></dl>
       <p class="note-dlg">Aucun paiement n'est demandé sur ce site et vos informations ne sont pas enregistrées. Après confirmation, WhatsApp s'ouvre avec votre commande déjà écrite : il vous reste à appuyer sur Envoyer.</p>
       <p class="note-dlg" id="noteRetour" hidden></p>
-      <button class="btn btn-nuit btn-plein" id="confirmerAchat" type="button">Oui, je confirme et j'envoie sur WhatsApp</button>
-      <button class="lien-bouton" id="modifierInfos" type="button">Modifier mes informations</button>
+      <button class="btn btn-nuit btn-plein" id="confirmerAchat" type="button" data-i18n="yes_confirm">Oui, je confirme et j'envoie sur WhatsApp</button>
+      <button class="lien-bouton" id="modifierInfos" type="button" data-i18n="edit_info">Modifier mes informations</button>
       <button class="lien-bouton" id="modifierPanier" type="button">Modifier mon panier</button>
     </div>
   </div>
@@ -876,30 +876,30 @@ footer .droits{color:#d7cbd9}
 <dialog id="dlgConfirm" aria-labelledby="t-confirm">
   <div class="dlg-tete"><button class="fermer" type="button" data-fermer aria-label="Fermer">&times;</button></div>
   <div class="dlg-corps">
-    <h2 id="t-confirm">Dernière étape : envoyez votre message</h2>
+    <h2 id="t-confirm" data-i18n="last_step">Dernière étape : envoyez votre message</h2>
     <ol class="etapes">
-      <li>WhatsApp doit s'être ouvert avec votre commande déjà écrite.</li>
-      <li>Appuyez sur <strong>Envoyer</strong> dans WhatsApp, sinon nous ne recevons pas votre commande.</li>
-      <li>Nous vous répondons pour confirmer le montant, le paiement et la livraison.</li>
+      <li data-i18n="confirm_li1">WhatsApp doit s'être ouvert avec votre commande déjà écrite.</li>
+      <li data-i18n="confirm_li2">Appuyez sur <strong>Envoyer</strong> dans WhatsApp, sinon nous ne recevons pas votre commande.</li>
+      <li data-i18n="confirm_li3">Nous vous répondons pour confirmer le montant, le paiement et la livraison.</li>
     </ol>
     <p>WhatsApp ne s'est pas ouvert ?</p>
     <div class="dlg-actions">
-      <a class="btn btn-nuit" id="confWa">Ouvrir WhatsApp</a>
-      <button class="btn btn-clair" id="confCopier" type="button">Copier le message</button>
-      <a class="btn btn-clair" id="confMail">Envoyer par e-mail</a>
+      <a class="btn btn-nuit" id="confWa" data-i18n="open_whatsapp">Ouvrir WhatsApp</a>
+      <button class="btn btn-clair" id="confCopier" type="button" data-i18n="copy_message">Copier le message</button>
+      <a class="btn btn-clair" id="confMail" data-i18n="send_email">Envoyer par e-mail</a>
     </div>
-    <button class="lien-bouton" id="confTerminer" type="button">J'ai envoyé ma commande : vider le panier</button>
+    <button class="lien-bouton" id="confTerminer" type="button" data-i18n="finish_order">J'ai envoyé ma commande : vider le panier</button>
   </div>
 </dialog>
 
 <dialog id="dlgConf" aria-labelledby="t-conf">
   <div class="dlg-tete"><button class="fermer" type="button" data-fermer aria-label="Fermer">&times;</button></div>
   <div class="dlg-corps">
-    <h2 id="t-conf">Confidentialité</h2>
-    <p>Ce site n'a pas de compte client et n'intègre ni publicité ni outil de suivi.</p>
-    <p>Les informations saisies dans le formulaire (nom, téléphone, adresse, message) ne sont pas enregistrées par ce site. Elles servent uniquement à écrire votre message de commande, que vous envoyez vous-même par WhatsApp ou par e-mail.</p>
-    <p>Le contenu de votre panier (produits et quantités) est mémorisé sur votre appareil pour que vous ne le perdiez pas si vous fermez la page. Vous pouvez le vider à tout moment.</p>
-    <p>Quand vous nous écrivez par WhatsApp ou par e-mail, ces services traitent vos messages selon leurs propres règles. De notre côté, nous utilisons vos informations uniquement pour traiter votre commande.</p>
+    <h2 id="t-conf" data-i18n="privacy">Confidentialité</h2>
+    <p data-i18n="privacy_1">Ce site n'a pas de compte client et n'intègre ni publicité ni outil de suivi.</p>
+    <p data-i18n="privacy_2">Les informations saisies dans le formulaire (nom, téléphone, adresse, message) ne sont pas enregistrées par ce site. Elles servent uniquement à écrire votre message de commande, que vous envoyez vous-même par WhatsApp ou par e-mail.</p>
+    <p data-i18n="privacy_3">Le contenu de votre panier (produits et quantités) est mémorisé sur votre appareil pour que vous ne le perdiez pas si vous fermez la page. Vous pouvez le vider à tout moment.</p>
+    <p data-i18n="privacy_4">Quand vous nous écrivez par WhatsApp ou par e-mail, ces services traitent vos messages selon leurs propres règles. De notre côté, nous utilisons vos informations uniquement pour traiter votre commande.</p>
   </div>
 </dialog>
 
@@ -1086,7 +1086,8 @@ footer .droits{color:#d7cbd9}
       faq4q:"Kisa JO MINI DROPS ye?", faq4a:"JO MINI DROPS se ti koleksyon ki gen yon tèm, ak kèk atik nou chwazi epi ki disponib an kantite limite. Nouvo atik ak tèm yo ka chanje chak fwa gen yon nouvo edisyon.",
       faq5q:"Kijan JO PERSONAL SHOPPER fonksyone?", faq5a:"Voye non pwodwi a, yon foto oswa yon lyen, ansanm ak bidjè ou. JO Collection ap verifye si li disponib, epi l ap kominike pri a ak delè li estime a anvan ou deside kontinye.",
       faq6q:"Kijan mwen ka pwofite JO Student Privilege?", faq6a:"Òf la fèt pou etidyan. Prezante kat etidyan ou epi fè yon kòmand minimòm 1 500 HTG pou benefisye livrezon gratis sou kanpis la, sèlman kote sèvis livrezon an disponib.",
-      faq7q:"Èske sit la anrejistre enfòmasyon pèsonèl mwen?", faq7a:"Non. Non ou, telefòn ou ak adrès ou sèvi pou prepare mesaj kòmand lan; sit la pa anrejistre yo. Se sèlman kontni panye a ki rete sou aparèy ou pou ou ka jwenn li ankò."
+      faq7q:"Èske sit la anrejistre enfòmasyon pèsonèl mwen?", faq7a:"Non. Non ou, telefòn ou ak adrès ou sèvi pou prepare mesaj kòmand lan; sit la pa anrejistre yo. Se sèlman kontni panye a ki rete sou aparèy ou pou ou ka jwenn li ankò.",
+      reviews_title:"Opinyon kliyan nou yo", gallery_title:"Linivè JO Collection", gallery_lead:"Dekouvri ide kado ak bèl atansyon sou paj Instagram nou an.", gallery_cta:"Dekouvri Instagram nou an", dlg_add:"Ajoute nan panye a"
     }
   };
   var lang = "fr";
