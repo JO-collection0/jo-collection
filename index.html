@@ -1826,10 +1826,34 @@ footer .droits{color:#d7cbd9}
       if(value !== undefined && value !== null) nodes[i].textContent = value;
     }
     $("erreur").textContent = "";
-    dessinerVolets(); dessinerFiltres(); dessinerGrille(); dessinerContacts(); dessinerInfosSite(); majPanier(); majCompteurFavoris(); dessinerGalerieInstagram(); if(window.joRefreshSeasonLanguage) window.joRefreshSeasonLanguage();
+    dessinerVolets(); dessinerFiltres(); dessinerGrille(); dessinerContacts(); dessinerInfosSite(); majPanier(); majCompteurFavoris(); dessinerGalerieInstagram(); if(window.joRefreshSeasonLanguage) window.joRefreshSeasonLanguage(); if(window.joRefreshRotatingSlogan) window.joRefreshRotatingSlogan();
   }
   $("langFR").addEventListener("click", function(){ appliquerLangue("fr"); });
   $("langHT").addEventListener("click", function(){ appliquerLangue("ht"); });
+
+  /* Slogan du hero : alternance douce FR / Kreyòl, comme avant. */
+  (function(){
+    var slogan = document.querySelector(".hero .slogan");
+    if(!slogan) return;
+    var textes = ["Une petite boîte, beaucoup de sens", "Yon ti bwat, anpil siyifikasyon."];
+    var index = lang === "ht" ? 1 : 0;
+    function afficher(){ slogan.textContent = textes[index]; }
+    window.joRefreshRotatingSlogan = function(){
+      index = lang === "ht" ? 1 : 0;
+      afficher();
+    };
+    afficher();
+    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    window.setInterval(function(){
+      if(document.hidden) return;
+      slogan.classList.add("slogan-sortant");
+      window.setTimeout(function(){
+        index = (index + 1) % textes.length;
+        afficher();
+        slogan.classList.remove("slogan-sortant");
+      }, 460);
+    }, 3500);
+  })();
 
   /* ---- JO SPECIAL MOMENTS : calendrier automatique haïtien + international ----
      Aperçu : ?saison=noel, nouvelan, independance, valentin, femmes, travail,
