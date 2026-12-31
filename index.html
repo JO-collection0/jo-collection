@@ -1149,7 +1149,7 @@ footer .droits{color:#d7cbd9}
             cat: texteCourt(r.category, 40) || "beaute",
             prix: prix,
             prixAvant: (r.old_price != null && !isNaN(avant) && avant > prix) ? avant : undefined,
-            contenu: { fr: texteCourt(r.description, 700) },
+            contenu: { fr: texteCourt(r.description, 700), ht: texteCourt(r.description_ht, 700) },
             image: principale,
             images: images,
             stock: r.stock === true,
