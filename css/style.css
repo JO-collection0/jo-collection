@@ -626,3 +626,10 @@ header.top .panier-btn:hover{background:#d8c39f}
     border-top:1px solid rgba(199,173,131,.3);
   }
 }
+
+
+/* Fond général — touche mauve lavande très douce */
+body{
+  background:linear-gradient(135deg,#f8f4f0 0%,#f3edf4 48%,#fbf8f5 100%);
+  background-attachment:fixed;
+}
