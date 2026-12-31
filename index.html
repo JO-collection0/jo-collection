@@ -1253,13 +1253,14 @@ footer .droits{color:#d7cbd9}
     ]);
 
     var q = [
-      ["Comment passer commande ?", "Ajoutez vos produits au panier, ouvrez votre panier puis « Passer la commande ». Renseignez vos informations, vérifiez vos produits et confirmez : WhatsApp s'ouvre avec votre message déjà écrit, il vous reste à appuyer sur Envoyer."],
-      ["Comment puis-je payer ?", pay.length ? "Modes de paiement : " + pay.join(", ") + ". Nous confirmons avec vous le montant et le mode de paiement sur WhatsApp." : "Nous vous indiquons les modes de paiement sur WhatsApp après votre commande."],
-      ["Livrez-vous chez moi ?", zones.length ? "Nous livrons dans : " + zones.join(", ") + ". Pour toute autre adresse, écrivez-nous sur WhatsApp." : "Écrivez-nous votre adresse sur WhatsApp : nous vous confirmons si nous livrons chez vous et à quel coût. Vous pouvez aussi choisir le retrait sur place."],
-      ["Puis-je demander un coffret sur mesure ?", "Oui. Écrivez-nous sur WhatsApp pour composer un coffret selon la personne, l'occasion et votre budget."],
-      ["Mes informations sont-elles conservées ?", "Non. Votre nom, votre téléphone et votre adresse servent uniquement à écrire le message de commande ; ce site ne les enregistre pas. Seul le contenu de votre panier est mémorisé sur votre appareil pour ne pas le perdre."]
+      ["Comment passer commande sur le site ?", "Choisissez vos produits, ajoutez-les au panier puis ouvrez celui-ci. Appuyez sur « Passer la commande », renseignez les informations demandées et vérifiez le récapitulatif. WhatsApp s'ouvrira avec votre message préparé : appuyez sur Envoyer pour nous transmettre votre commande."],
+      ["Comment savoir si un produit est encore disponible ?", "Les disponibilités affichées sur le site vous donnent une première indication. Nous vérifions les articles et les quantités avec vous au moment de confirmer la commande sur WhatsApp."],
+      ["Puis-je demander un coffret personnalisé ?", "Oui. Vous pouvez nous écrire sur WhatsApp en précisant l'occasion, la personne à qui le coffret est destiné et votre budget. Nous échangerons avec vous pour imaginer une composition adaptée."],
+      ["Qu'est-ce que JO MINI DROPS ?", "JO MINI DROPS propose de petites collections thématiques, composées de quelques articles sélectionnés et disponibles en quantités limitées. Les nouveautés et les thèmes peuvent changer d'une édition à l'autre."],
+      ["Comment fonctionne JO PERSONAL SHOPPER ?", "Envoyez-nous le nom, une photo ou un lien du produit recherché, ainsi que votre budget. JO Collection vérifie sa disponibilité puis vous communique le prix et le délai estimé avant que vous décidiez de poursuivre."],
+      ["Comment profiter de JO Student Privilege ?", "L'offre est destinée aux étudiants : présentez votre carte étudiante et effectuez une commande minimale de 1 500 HTG pour bénéficier de la livraison gratuite sur le campus, uniquement lorsque le service de livraison y est disponible."],
+      ["Mes informations personnelles sont-elles enregistrées sur le site ?", "Non. Votre nom, votre téléphone et votre adresse servent à préparer le message de commande ; le site ne les enregistre pas. Seul le contenu de votre panier est mémorisé sur votre appareil pour vous permettre de le retrouver."]
     ];
-    if(CONFIG.retours){ q.push(["Puis-je retourner un produit après la livraison ?", CONFIG.retours]); }
     var f = $("faq"); f.textContent = "";
     q.forEach(function(x){
       var d = document.createElement("details");
