@@ -453,6 +453,11 @@
   .etoile-scintillante:nth-child(6){top:11%;right:24%;font-size:10px;animation-delay:2.5s}
   @keyframes scintiller{0%,100%{opacity:.08;transform:scale(.72) rotate(0deg)}50%{opacity:.38;transform:scale(1.1) rotate(24deg)}}
   @media(prefers-reduced-motion:reduce){.etoile-scintillante{animation:none;opacity:.28}}
+  .lang-switch{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:3px;border:1px solid rgba(184,151,104,.42);border-radius:999px;background:#fffdfa;flex:none}
+  .lang-switch button{border:0;background:transparent;color:#6f5577;border-radius:999px;padding:6px 9px;font:700 .72rem var(--sans);letter-spacing:.03em;cursor:pointer}
+  .lang-switch button[aria-pressed="true"]{background:#49364f;color:#fffaf5}
+  @media(max-width:699px){.lang-switch{margin-left:auto}.lang-switch button{padding:6px 8px}.top .wrap{flex-wrap:wrap}}
+  @media(max-width:420px){.lang-switch{margin-left:0}.lang-switch button{font-size:.66rem;padding:5px 7px}}
 
 
   /* Programmes : panneau sombre, pastilles et grille de cartes (un seul panneau visible à la fois) */
@@ -608,17 +613,18 @@ footer .droits{color:#d7cbd9}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#accueil" aria-label="JO Collection, retour en haut"><img id="logoEntete" alt="" width="42" height="42"><span>JO Collection</span></a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuPrincipal"><span class="menu-icone" aria-hidden="true">☰</span><span>Menu</span></button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuPrincipal"><span class="menu-icone" aria-hidden="true">☰</span><span data-i18n="menu">Menu</span></button>
     <nav id="menuPrincipal" aria-label="Navigation principale">
-      <a class="lien" href="#accueil">Accueil</a>
+      <a class="lien" href="#accueil" data-i18n="nav_accueil">Accueil</a>
       <a class="lien" href="#produits" data-i18n="nav_produits">Boutique</a>
-      <a class="lien" href="#programmes">Programmes</a>
-      <a class="lien" href="#apropos">À propos</a>
-      <a class="lien" href="#galerieInstagram">Notre univers</a>
-      <a class="lien" href="#livraison">Livraison</a>
+      <a class="lien" href="#programmes" data-i18n="nav_programmes">Programmes</a>
+      <a class="lien" href="#apropos" data-i18n="nav_apropos">À propos</a>
+      <a class="lien" href="#galerieInstagram" data-i18n="nav_univers">Notre univers</a>
+      <a class="lien" href="#livraison" data-i18n="nav_livraison">Livraison</a>
       <a class="lien" href="#contact" data-i18n="nav_contact">Contact</a>
 
     </nav>
+    <div class="lang-switch" role="group" aria-label="Choisir la langue"><button type="button" id="langFR" aria-pressed="true">FR</button><button type="button" id="langHT" aria-pressed="false">KREYÒL</button></div>
   </div>
 </header>
 <div id="saison" class="bandeau-saison" role="region" aria-label="Offre de saison" hidden></div>
@@ -660,7 +666,7 @@ footer .droits{color:#d7cbd9}
     <div class="wrap">
       <div class="produits-entete">
         <h2 id="t-produits" data-i18n="prod_titre">Nos produits</h2>
-        <button class="favoris-toggle" id="voirFavoris" type="button" aria-pressed="false">♡ Mes favoris <span id="nbFavoris">0</span></button>
+        <button class="favoris-toggle" id="voirFavoris" type="button" aria-pressed="false">♡ <span data-i18n="favoris">Mes favoris</span> <span id="nbFavoris">0</span></button>
       </div>
       <p class="lead" data-i18n="prod_lead">Choisissez un coffret ou des articles à l'unité, ajoutez-les à votre commande, puis envoyez-la en quelques secondes.</p>
       <div class="volets" id="volets" role="tablist"></div>
@@ -668,8 +674,8 @@ footer .droits{color:#d7cbd9}
       <div class="filtres" id="occasions" role="group" aria-label="Occasion" hidden></div>
       <div class="grille" id="grille"></div>
       <div class="sur-mesure">
-        <div><h3>Un coffret sur mesure ?</h3><p>Dites-nous pour qui, pour quelle occasion et votre budget : nous composons le coffret avec vous.</p></div>
-        <a class="btn btn-mauve" id="surMesure">Écrire sur WhatsApp</a>
+        <div><h3 data-i18n="coffret_mesure">Un coffret sur mesure ?</h3><p data-i18n="coffret_mesure_desc">Dites-nous pour qui, pour quelle occasion et votre budget : nous composons le coffret avec vous.</p></div>
+        <a class="btn btn-mauve" id="surMesure" data-i18n="ecrire_wa">Écrire sur WhatsApp</a>
       </div>
     </div>
   </section>
@@ -690,29 +696,29 @@ footer .droits{color:#d7cbd9}
     <div class="wrap">
       <div class="prog-panel">
         <div class="prog-entete">
-          <h2 id="t-prog">Programmes</h2>
-          <span class="prog-badge">Nouveau</span>
+          <h2 id="t-prog" data-i18n="programmes">Programmes</h2>
+          <span class="prog-badge" data-i18n="prog_badge">Nouveau</span>
         </div>
-        <p class="prog-sous">Des réseaux et des avantages pensés pour les étudiants et les campus.</p>
+        <p class="prog-sous" data-i18n="prog_intro">Des réseaux et des avantages pensés pour les étudiants et les campus.</p>
 
         <div class="prog-onglets" role="tablist" aria-label="Programmes JO">
-          <button class="prog-onglet" type="button" role="tab" id="onglet-campus" aria-selected="true" aria-controls="panneau-campus"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="5"/><circle cx="24" cy="9" r="4"/><circle cx="9" cy="36" r="4"/><circle cx="39" cy="36" r="4"/><path d="M24 13v6M12 33l8-6M36 33l-8-6"/></svg></span>JO Campus Network</button>
-          <button class="prog-onglet" type="button" role="tab" id="onglet-student" aria-selected="false" aria-controls="panneau-student" tabindex="-1"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="22" width="32" height="18" rx="2"/><path d="M6 15h36v7H6zM24 15v25M24 15c-4-8-12-6-9-1M24 15c4-8 12-6 9-1"/></svg></span>JO Student Privilege</button>
-          <button class="prog-onglet" type="button" role="tab" id="onglet-drops" aria-selected="false" aria-controls="panneau-drops" tabindex="-1"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 17 24 8l16 9-16 9z"/><path d="M8 17v17l16 8 16-8V17M24 26v16"/></svg></span>JO Mini Drops</button>
-          <button class="prog-onglet" type="button" role="tab" id="onglet-shopper" aria-selected="false" aria-controls="panneau-shopper" tabindex="-1"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="11"/><path d="m28 28 11 11M15 20h10M20 15v10"/></svg></span>JO Personal Shopper</button>
+          <button class="prog-onglet" type="button" role="tab" id="onglet-campus" aria-selected="true" aria-controls="panneau-campus"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="5"/><circle cx="24" cy="9" r="4"/><circle cx="9" cy="36" r="4"/><circle cx="39" cy="36" r="4"/><path d="M24 13v6M12 33l8-6M36 33l-8-6"/></svg></span><span data-i18n="prog_onglet_campus">JO Campus Network</span></button>
+          <button class="prog-onglet" type="button" role="tab" id="onglet-student" aria-selected="false" aria-controls="panneau-student" tabindex="-1"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="22" width="32" height="18" rx="2"/><path d="M6 15h36v7H6zM24 15v25M24 15c-4-8-12-6-9-1M24 15c4-8 12-6 9-1"/></svg></span><span data-i18n="prog_onglet_student">JO Student Privilege</span></button>
+          <button class="prog-onglet" type="button" role="tab" id="onglet-drops" aria-selected="false" aria-controls="panneau-drops" tabindex="-1"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 17 24 8l16 9-16 9z"/><path d="M8 17v17l16 8 16-8V17M24 26v16"/></svg></span><span data-i18n="prog_onglet_drops">JO Mini Drops</span></button>
+          <button class="prog-onglet" type="button" role="tab" id="onglet-shopper" aria-selected="false" aria-controls="panneau-shopper" tabindex="-1"><span class="prog-avatar"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="11"/><path d="m28 28 11 11M15 20h10M20 15v10"/></svg></span><span data-i18n="prog_onglet_shopper">JO Personal Shopper</span></button>
         </div>
 
         <div class="prog-panneau" role="tabpanel" id="panneau-campus" aria-labelledby="onglet-campus">
-          <p class="prog-sous">« Yon rezo, mil posiblite. » Un programme qui rapproche JO COLLECTION de la communauté étudiante grâce à des ambassadeurs engagés.</p>
+          <p class="prog-sous" data-i18n="campus_intro">« Yon rezo, mil posiblite. » Un programme qui rapproche JO COLLECTION de la communauté étudiante grâce à des ambassadeurs engagés.</p>
           <div class="prog-grille">
           <article class="prog-carte"><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="5"/><circle cx="24" cy="9" r="4"/><circle cx="9" cy="36" r="4"/><circle cx="39" cy="36" r="4"/><path d="M24 13v6M12 33l8-6M36 33l-8-6"/></svg></div>
-            <div class="prog-corps"><h3>Le concept</h3><p>Un programme qui réunit des étudiants ambassadeurs pour faire connaître JO COLLECTION au sein de leurs communautés universitaires.</p></div></article>
+            <div class="prog-corps"><h3 data-i18n="campus_concept">Le concept</h3><p data-i18n="campus_concept_desc">Un programme qui réunit des étudiants ambassadeurs pour faire connaître JO COLLECTION au sein de leurs communautés universitaires.</p></div></article>
           <article class="prog-carte"><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 42s13-11.5 13-22a13 13 0 0 0-26 0c0 10.5 13 22 13 22z"/><circle cx="24" cy="20" r="5"/></svg></div>
-            <div class="prog-corps"><h3>Votre mission</h3><p>Représenter JO, partager ses initiatives et contribuer à rapprocher la marque des étudiants.</p></div></article>
+            <div class="prog-corps"><h3 data-i18n="campus_mission">Votre mission</h3><p data-i18n="campus_mission_desc">Représenter JO, partager ses initiatives et contribuer à rapprocher la marque des étudiants.</p></div></article>
           <article class="prog-carte"><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="12"/><path d="M24 16v8l6 4M8 10l5 5M40 10l-5 5"/></svg></div>
-            <div class="prog-corps"><h3>Le profil recherché</h3><p>Un·e étudiant·e motivé·e, sérieux·se, organisé·e et doté·e d’un bon sens de la communication.</p></div></article>
+            <div class="prog-corps"><h3 data-i18n="campus_profile">Le profil recherché</h3><p data-i18n="campus_profile_desc">Un·e étudiant·e motivé·e, sérieux·se, organisé·e et doté·e d’un bon sens de la communication.</p></div></article>
           <a class="prog-carte prog-carte-action" href="https://wa.me/50940963583?text=Bonjour%20JO%20Collection%2C%20je%20souhaite%20rejoindre%20le%20r%C3%A9seau%20JO%20Campus%20Network."><div class="prog-tuile" aria-hidden="true"><span class="prog-jo">JO</span><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="19" cy="17" r="7"/><path d="M5 40c1-9 7-13 14-13s13 4 14 13"/><path d="M37 14v12M31 20h12"/></svg></div>
-            <div class="prog-corps"><h3>Devenir ambassadeur·rice</h3><p>Envie de faire partie du réseau ? Présentez votre candidature.</p><span class="prog-go">Écrire sur WhatsApp</span></div></a>
+            <div class="prog-corps"><h3 data-i18n="campus_join">Devenir ambassadeur·rice</h3><p data-i18n="campus_join_desc">Envie de faire partie du réseau ? Présentez votre candidature.</p><span class="prog-go" data-i18n="write_whatsapp">Écrire sur WhatsApp</span></div></a>
           </div>
         </div>
         <div class="prog-panneau" role="tabpanel" id="panneau-student" aria-labelledby="onglet-student" hidden>
@@ -750,7 +756,7 @@ footer .droits{color:#d7cbd9}
           </div>
         </div>
 
-        <p class="prog-note">Les conditions de livraison, la disponibilité des produits et les modalités pratiques sont confirmées par JO COLLECTION avant chaque commande.</p>
+        <p class="prog-note" data-i18n="prog_note">Les conditions de livraison, la disponibilité des produits et les modalités pratiques sont confirmées par JO COLLECTION avant chaque commande.</p>
       </div>
     </div>
   </section>
@@ -758,10 +764,10 @@ footer .droits{color:#d7cbd9}
 
   <section id="livraison" aria-labelledby="t-livraison">
     <div class="wrap">
-      <h2 id="t-livraison">Livraison et paiement</h2>
-      <p class="lead">Tout ce qu'il faut savoir avant de commander.</p>
+      <h2 id="t-livraison" data-i18n="delivery_title">Livraison et paiement</h2>
+      <p class="lead" data-i18n="delivery_lead">Tout ce qu'il faut savoir avant de commander.</p>
       <div class="infos" id="infosLivraison"></div>
-      <h3 class="faq-titre">Questions fréquentes</h3>
+      <h3 class="faq-titre" data-i18n="faq_title">Questions fréquentes</h3>
       <div class="faq" id="faq"></div>
     </div>
   </section>
@@ -769,7 +775,7 @@ footer .droits{color:#d7cbd9}
   <section id="apropos" class="alt" aria-labelledby="t-apropos">
     <div class="wrap apropos">
       <div>
-        <h2 id="t-apropos">À propos de JO Collection</h2>
+        <h2 id="t-apropos" data-i18n="about_title">À propos de JO Collection</h2>
         <p id="aproposTexte"></p>
       </div>
       <p class="slogan-grand">Une petite boîte, beaucoup de sens</p>
@@ -1084,7 +1090,8 @@ footer .droits{color:#d7cbd9}
     }
   };
   var lang = "fr";
-  function t(k){ return T[lang][k]; }
+  try { var langSaved = localStorage.getItem("jo_lang_v1"); if(langSaved === "ht" || langSaved === "fr") lang = langSaved; } catch(e) {}
+  function t(k){ return (T[lang] && T[lang][k] !== undefined) ? T[lang][k] : T.fr[k]; }
   function tf(k, n){ return t(k).replace("{n}", n); }
 
   var panier = {};   // id -> quantité
@@ -1463,7 +1470,7 @@ footer .droits{color:#d7cbd9}
     zo.hidden = occs.length === 0;
     if(occs.length){
       ["all"].concat(occs).forEach(function(o){
-        var b = el("button","", o==="all" ? "Toutes les occasions" : o); b.type="button";
+        var b = el("button","", o==="all" ? t("all_occasions") : o); b.type="button";
         b.setAttribute("aria-pressed", String(o===occasion));
         b.addEventListener("click", function(){ modeFavoris=false; majCompteurFavoris(); occasion=o; dessinerFiltres(); dessinerGrille(); });
         zo.appendChild(b);
@@ -1482,7 +1489,7 @@ footer .droits{color:#d7cbd9}
   function majCompteurFavoris(){
     $("nbFavoris").textContent=String(favoris.length);
     $("voirFavoris").setAttribute("aria-pressed",modeFavoris?"true":"false");
-    $("voirFavoris").innerHTML=(modeFavoris?"♥":"♡")+" Mes favoris <span id=\"nbFavoris\">"+favoris.length+"</span>";
+    $("voirFavoris").innerHTML=(modeFavoris?"♥":"♡")+" "+t("my_favorites")+" <span id=\"nbFavoris\">"+favoris.length+"</span>";
   }
 
   /* produits */
@@ -1504,7 +1511,7 @@ footer .droits{color:#d7cbd9}
       var h3 = el("h3"); var hb = el("button","titre-btn",p.nom); hb.type="button";
       hb.addEventListener("click", function(){ ouvrirProduit(p); });
       h3.appendChild(hb); art.appendChild(h3);
-      art.appendChild(el("p","contenu",p.contenu[lang]));
+      art.appendChild(el("p","contenu",(p.contenu && (p.contenu[lang] || p.contenu.fr)) || ""));
       if(stockBas(p)){ art.appendChild(el("p","stock-bas","Plus que " + p.quantite + " en stock")); }
       var l = el("div","ligne");
       var droite = el("span","prix"); remplirPrix(droite, p);
@@ -1800,33 +1807,20 @@ footer .droits{color:#d7cbd9}
 
 
   function appliquerLangue(l){
-    lang = l;
-    document.documentElement.lang = "fr";
+    lang = l === "ht" ? "ht" : "fr";
+    document.documentElement.lang = lang === "ht" ? "ht-HT" : "fr";
     document.title = t("titre");
+    try { localStorage.setItem("jo_lang_v1", lang); } catch(e) {}
+    var fr = $("langFR"), ht = $("langHT");
+    if(fr) fr.setAttribute("aria-pressed", String(lang === "fr"));
+    if(ht) ht.setAttribute("aria-pressed", String(lang === "ht"));
     var nodes = document.querySelectorAll("[data-i18n]");
     for(var i=0;i<nodes.length;i++){ var k = nodes[i].getAttribute("data-i18n"); if(T[lang][k]!==undefined) nodes[i].textContent = T[lang][k]; }
     $("erreur").textContent = "";
     dessinerVolets(); dessinerFiltres(); dessinerGrille(); dessinerContacts(); dessinerInfosSite(); majPanier(); majCompteurFavoris(); dessinerGalerieInstagram();
   }
-
-  /* Slogan bilingue : alternance douce entre le français et le créole. */
-  (function(){
-    var slogan = document.querySelector(".hero .slogan");
-    if(!slogan) return;
-    var textes = ["Une petite boîte, beaucoup de sens", "Yon ti bwat, anpil siyifikasyon."];
-    var index = 0;
-    slogan.textContent = textes[index];
-    if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    window.setInterval(function(){
-      if(document.hidden) return;
-      slogan.classList.add("slogan-sortant");
-      window.setTimeout(function(){
-        index = (index + 1) % textes.length;
-        slogan.textContent = textes[index];
-        slogan.classList.remove("slogan-sortant");
-      }, 460);
-    }, 3500);
-  })();
+  $("langFR").addEventListener("click", function(){ appliquerLangue("fr"); });
+  $("langHT").addEventListener("click", function(){ appliquerLangue("ht"); });
 
   /* ---- JO SPECIAL MOMENTS : calendrier automatique haïtien + international ----
      Aperçu : ?saison=noel, nouvelan, independance, valentin, femmes, travail,
@@ -2172,14 +2166,14 @@ footer .droits{color:#d7cbd9}
   initDialogues();
   if(supabaseActif()){
     PRODUITS = []; etatProduits = "chargement";      // on n'affiche jamais de faux produits d'exemple
-    appliquerLangue("fr");
+    appliquerLangue(lang);
     chargerProduitsDistants().then(function(liste){
       PRODUITS = liste; etatProduits = "ok"; panier = chargerPanier(); panierPret = true;
       dessinerVolets(); dessinerFiltres(); dessinerGrille(); majPanier(); majCompteurFavoris(); dessinerGalerieInstagram();
     }, function(){ etatProduits = "erreur"; dessinerGrille(); });
   } else {
     panier = chargerPanier(); panierPret = true;
-    appliquerLangue("fr");
+    appliquerLangue(lang);
   }
   /* le bouton Panier flottant s'efface pendant le défilement pour ne pas cacher les produits */
   (function(){
