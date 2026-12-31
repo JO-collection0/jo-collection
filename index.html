@@ -1753,9 +1753,11 @@ footer .droits{color:#d7cbd9}
     }, 3500);
   })();
 
-  /* ---- saisons et fêtes : bandeau + décor qui changent tout seuls selon la date ----
-     Pour prévisualiser : ajoutez ?saison=noel (ou nouvelan, valentin, femmes, carnaval, paques, meres, drapeau, aucune)
-     ou ?date=2027-02-10 à l'adresse du site. */
+  /* ---- JO SPECIAL MOMENTS : calendrier automatique haïtien + international ----
+     Aperçu : ?saison=noel, nouvelan, independance, valentin, femmes, travail,
+     terre, carnaval, paques, meres, drapeau, enfants, peres, boiscaiman,
+     enseignants, halloween, dessalines, vertieres, blackfriday, cybermonday, aucune.
+     Test de date : ?date=2027-02-10. En production, aucune intervention manuelle requise. */
   var ICONES = {
     sapin:'<svg viewBox="0 0 48 64"><defs><linearGradient id="isa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa86d"/><stop offset="1" stop-color="#0c3f29"/></linearGradient><radialGradient id="isb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".5" stop-color="#d4202f"/><stop offset="1" stop-color="#7d0f1b"/></radialGradient><radialGradient id="isc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#a87414"/></radialGradient></defs><rect x="21" y="52" width="6" height="9" rx="1" fill="#6b4423"/><path d="M24 20C28 28 33 34 37 40C32 39 28 40 24 42C20 40 16 39 11 40C15 34 20 28 24 20Z" fill="url(#isa)"/><path d="M24 8C28 16 32 22 35 28C31 27 28 28 24 30C20 28 17 27 13 28C16 22 20 16 24 8Z" fill="url(#isa)"/><path d="M24 33C30 41 36 47 42 54C35 52 30 54 24 57C18 54 13 52 6 54C12 47 18 41 24 33Z" fill="url(#isa)"/><path d="M13 28C17 27 20 28 24 30M11 40C16 39 20 40 24 42M6 54C13 52 18 54 24 57" stroke="#0a3322" stroke-width="1.2" fill="none" opacity=".6"/><path d="M12 40Q24 47 36 38M8 52Q24 60 40 51" stroke="#f2c14e" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="15" cy="46" r="2.6" fill="url(#isb)"/><circle cx="31" cy="44" r="2.6" fill="url(#isc)"/><circle cx="24" cy="51" r="2.8" fill="url(#isb)"/><circle cx="36" cy="52" r="2.4" fill="url(#isc)"/><circle cx="24" cy="36" r="2.4" fill="url(#isb)"/><circle cx="19" cy="26" r="2" fill="url(#isc)"/><circle cx="30" cy="24" r="2" fill="url(#isb)"/><g style="filter:drop-shadow(0 0 3px #ffd86b)"><circle cx="20" cy="34" r="1.5" fill="#fff3b0"/><circle cx="29" cy="31" r="1.5" fill="#fff3b0"/><circle cx="13" cy="50" r="1.5" fill="#fff3b0"/><circle cx="33" cy="48" r="1.5" fill="#fff3b0"/></g><polygon points="24,0 26.2,5.2 31.8,5.6 27.5,9.2 29,14.6 24,11.6 19,14.6 20.5,9.2 16.2,5.6 21.8,5.2" fill="url(#isc)" style="filter:drop-shadow(0 0 4px #ffd86b)"/></svg>',
     cadeau:'<svg viewBox="0 0 64 56"><defs><linearGradient id="iga" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0606d"/><stop offset="1" stop-color="#b3182a"/></linearGradient><linearGradient id="igb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ea06b"/><stop offset="1" stop-color="#14583a"/></linearGradient><linearGradient id="igc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#b98a1c"/></linearGradient></defs><ellipse cx="32" cy="54" rx="29" ry="2.6" fill="#000" opacity=".25"/><rect x="36" y="30" width="24" height="23" rx="2" fill="url(#igb)"/><rect x="34" y="26" width="28" height="8" rx="2" fill="#1d7a4f"/><rect x="45" y="26" width="6" height="27" fill="#e0283b"/><path d="M48 26C44 18 38 21 42 26M48 26C52 18 58 21 54 26" fill="none" stroke="#e0283b" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="22" width="34" height="31" rx="2" fill="url(#iga)"/><rect x="2" y="16" width="38" height="10" rx="2.5" fill="#e8505f"/><rect x="17" y="16" width="8" height="37" fill="url(#igc)"/><path d="M21 16C14 3 4 8 12 16M21 16C28 3 38 8 30 16" fill="url(#igc)" stroke="#b98a1c" stroke-width="1"/><circle cx="21" cy="16" r="3.4" fill="#f2c14e"/><path d="M5 20h12" stroke="#fff" stroke-width="1.4" opacity=".35" stroke-linecap="round"/></svg>',
@@ -1772,8 +1774,20 @@ footer .droits{color:#d7cbd9}
     carnaval:{ fond:"linear-gradient(180deg,#3d1a63 0%,#6d2fa0 100%)", fg:"#fff", trait:"rgba(242,193,78,.7)", btn:"#f2c14e", btnfg:"#2b1c05", msg:"Carnaval : de la couleur et de la joie dans une boîte !", cta:"Voir les cadeaux", occasion:"Carnaval", icones:["etoile","cadeau"], etoile:"#f2c14e", guirlande:"fanions", flags:["#ff4d5e","#f2c14e","#2fbf71","#3d9bff","#d96bff"], particules:"confettis", couleurs:["#ff4d5e","#f2c14e","#4cd08a","#4da3ff","#d96bff"] },
     paques:{ fond:"linear-gradient(180deg,#1f4439 0%,#3a7a67 100%)", fg:"#fff", trait:"rgba(255,226,138,.6)", btn:"#ffe28a", btnfg:"#233a2a", msg:"Joyeuses Pâques ! Une petite attention fait toujours plaisir.", cta:"Voir les cadeaux", occasion:"Pâques", icones:["fleur","cadeau"], etoile:"#ffe28a", guirlande:"fleurs", particules:"petales", couleurs:["#ffe28a","#bfe8c9","#ffc2dd"] },
     meres:{ fond:"linear-gradient(180deg,#6d2346 0%,#b0527c 100%)", fg:"#fff", trait:"rgba(255,217,232,.6)", btn:"#ffd9e8", btnfg:"#5a1a38", msg:"Fête des mères : une attention pour celle qui compte le plus.", cta:"Idées Fête des mères", occasion:"Fête des mères", icones:["fleur","coeur"], etoile:"#ff9ec4", guirlande:"fleurs", particules:"petales", couleurs:["#ff9ec4","#ffd0e8","#ffffff"] },
-    drapeau:{ fond:"linear-gradient(180deg,#0a2aa8 0%,#00209f 100%)", fg:"#fff", rayure:true, btn:"#ffffff", btnfg:"#00209f", msg:"Bonne Fête du Drapeau ! Fiers d'être Haïtiens.", cta:"Voir les cadeaux", occasion:"Fête du Drapeau", icones:["drapeau"], etoile:"#6f8cff", guirlande:"fanions", flags:["#00209f","#d21034","#ffffff"] }
-  };
+    drapeau:{ fond:"linear-gradient(180deg,#0a2aa8 0%,#00209f 100%)", fg:"#fff", rayure:true, btn:"#ffffff", btnfg:"#00209f", msg:"Bonne Fête du Drapeau ! Fiers d'être Haïtiens.", cta:"Voir les cadeaux", occasion:"Fête du Drapeau", icones:["drapeau"], etoile:"#6f8cff", guirlande:"fanions", flags:["#00209f","#d21034","#ffffff"] },
+     independance:{ fond:"linear-gradient(120deg,#082b86 0%,#153b9c 50%,#a91d39 100%)", fg:"#fff", trait:"rgba(255,255,255,.35)", btn:"#fff", btnfg:"#17347f", msg:"1er janvier — Bonne fête de l'Indépendance ! Liberté, fierté et espoir.", cta:"Découvrir la boutique", occasion:"Fête de l'Indépendance", icones:["drapeau","etoile"], etoile:"#f2c14e", guirlande:"fanions", flags:["#00209f","#ffffff","#d21034"], particules:"confettis", couleurs:["#00209f","#ffffff","#d21034","#f2c14e"] },
+     travail:{ fond:"linear-gradient(120deg,#315a49 0%,#557b62 100%)", fg:"#fff", btn:"#f7e6bd", btnfg:"#315a49", msg:"1er mai — Hommage au travail et à celles et ceux qui font avancer nos communautés.", cta:"Voir nos sélections", occasion:"Fête du Travail", icones:["fleur","etoile"], etoile:"#f7e6bd", guirlande:"fleurs", particules:"petales", couleurs:["#f7e6bd","#d8e9d6","#ffffff"] },
+     terre:{ fond:"linear-gradient(120deg,#174c43 0%,#367b62 100%)", fg:"#fff", btn:"#d9edc2", btnfg:"#174c43", msg:"Journée de la Terre — célébrons la beauté de notre planète.", cta:"Découvrir la boutique", occasion:"Journée de la Terre", icones:["fleur","etoile"], etoile:"#d9edc2", guirlande:"fleurs", particules:"petales", couleurs:["#d9edc2","#9bd6a6","#ffffff"] },
+     enfants:{ fond:"linear-gradient(120deg,#3972a0 0%,#7a9fbd 100%)", fg:"#fff", btn:"#fff0c9", btnfg:"#315b80", msg:"Une pensée toute spéciale pour les enfants : que chaque sourire ait sa place.", cta:"Voir les petites attentions", occasion:"Fête des enfants", icones:["etoile","coeur"], etoile:"#fff0c9", guirlande:"dore", particules:"confettis", couleurs:["#fff0c9","#ffd0dc","#bfe8ff"] },
+     peres:{ fond:"linear-gradient(120deg,#344b63 0%,#617b91 100%)", fg:"#fff", btn:"#e7d7b8", btnfg:"#344b63", msg:"Fête des pères — une attention sincère pour lui dire merci.", cta:"Idées cadeaux", occasion:"Fête des pères", icones:["etoile","cadeau"], etoile:"#e7d7b8", guirlande:"dore", particules:"confettis", couleurs:["#e7d7b8","#ffffff","#b8d1e3"] },
+     boiscaiman:{ fond:"linear-gradient(120deg,#164b38 0%,#397b58 100%)", fg:"#fff", btn:"#f4dfaa", btnfg:"#164b38", msg:"14 août — mémoire, courage et héritage. Honneur à Bois-Caïman.", cta:"Découvrir la boutique", occasion:"Bois-Caïman", icones:["etoile","fleur"], etoile:"#f4dfaa", guirlande:"fleurs", particules:"petales", couleurs:["#f4dfaa","#d6ebd9","#ffffff"] },
+     enseignants:{ fond:"linear-gradient(120deg,#4d416d 0%,#81729d 100%)", fg:"#fff", btn:"#f4e6c7", btnfg:"#4d416d", msg:"Journée mondiale des enseignants — merci à celles et ceux qui transmettent.", cta:"Voir nos attentions", occasion:"Journée des enseignants", icones:["fleur","etoile"], etoile:"#f4e6c7", guirlande:"fleurs", particules:"petales", couleurs:["#f4e6c7","#e3d8f3","#ffffff"] },
+     halloween:{ fond:"linear-gradient(120deg,#352044 0%,#71436f 100%)", fg:"#fff", btn:"#f5a45b", btnfg:"#352044", msg:"Une touche de mystère et de fantaisie pour Halloween !", cta:"Explorer la boutique", occasion:"Halloween", icones:["etoile","coeur"], etoile:"#f5a45b", guirlande:"dore", particules:"confettis", couleurs:["#f5a45b","#d9b3ff","#ffffff"] },
+     dessalines:{ fond:"linear-gradient(120deg,#092d88 0%,#a91d39 100%)", fg:"#fff", btn:"#fff", btnfg:"#17347f", msg:"17 octobre — mémoire de Jean-Jacques Dessalines et de notre histoire.", cta:"Découvrir la boutique", occasion:"Commémoration de Dessalines", icones:["drapeau","etoile"], etoile:"#f2c14e", guirlande:"fanions", flags:["#00209f","#ffffff","#d21034"] },
+     vertieres:{ fond:"linear-gradient(120deg,#092d88 0%,#a91d39 100%)", fg:"#fff", btn:"#fff", btnfg:"#17347f", msg:"18 novembre — souvenir de Vertières, symbole de courage et de liberté.", cta:"Découvrir la boutique", occasion:"Bataille de Vertières", icones:["drapeau","etoile"], etoile:"#f2c14e", guirlande:"fanions", flags:["#00209f","#ffffff","#d21034"] },
+     blackfriday:{ fond:"linear-gradient(120deg,#302333 0%,#51445b 100%)", fg:"#fff", btn:"#d8bd91", btnfg:"#302333", msg:"Black Friday — découvrez les sélections du moment chez JO COLLECTION.", cta:"Explorer les sélections", occasion:"Black Friday", icones:["etoile","cadeau"], etoile:"#d8bd91", guirlande:"dore", particules:"confettis", couleurs:["#d8bd91","#ffffff","#c8b9d7"] },
+     cybermonday:{ fond:"linear-gradient(120deg,#18304b 0%,#355d7d 100%)", fg:"#fff", btn:"#d8eaff", btnfg:"#18304b", msg:"Cyber Monday — prolongez vos découvertes en ligne avec JO COLLECTION.", cta:"Voir la boutique", occasion:"Cyber Monday", icones:["etoile","cadeau"], etoile:"#d8eaff", guirlande:"dore", particules:"confettis", couleurs:["#d8eaff","#ffffff","#d8bd91"] }
+   };
 
   /* --- dessin des guirlandes (SVG généré selon la largeur de l'écran) --- */
   function prng(graine){ return function(){ graine |= 0; graine = graine + 0x6D2B79F5 | 0; var t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -1915,18 +1929,32 @@ footer .droits{color:#d7cbd9}
     var mois=Math.floor((h+l-7*m+114)/31), jour=((h+l-7*m+114)%31)+1;
     return new Date(an, mois-1, jour);
   }
-  function dernierDimancheMai(an){ var d = new Date(an, 4, 31); return plusJours(d, -d.getDay()); }   // Haïti : fête des mères le dernier dimanche de mai
+  function dernierDimancheMai(an){ var d = new Date(an, 4, 31); return plusJours(d, -d.getDay()); }
+  function troisiemeDimancheJuin(an){ var d = new Date(an, 5, 1); return plusJours(d, (7-d.getDay())%7 + 14); }
+  function quatriemeVendrediNovembre(an){ var d = new Date(an, 10, 1); return plusJours(d, (5-d.getDay()+7)%7 + 21); }
   function fenetres(an){
-    var p = paques(an), dm = dernierDimancheMai(an);
+    var p = paques(an), dm = dernierDimancheMai(an), dp = troisiemeDimancheJuin(an), bf = quatriemeVendrediNovembre(an);
     return [
-      { id:"noel",     debut:new Date(an,11,1),  fin:new Date(an,11,26) },
       { id:"nouvelan", debut:new Date(an,11,27), fin:new Date(an+1,0,7) },
-      { id:"valentin", debut:new Date(an,1,1),   fin:new Date(an,1,14) },
-      { id:"femmes",   debut:new Date(an,2,1),   fin:new Date(an,2,8) },
-      { id:"carnaval", debut:plusJours(p,-56),   fin:plusJours(p,-47) },   // dimanche au mardi gras, avec une semaine d'avance
-      { id:"paques",   debut:plusJours(p,-7),    fin:plusJours(p,1) },
-      { id:"meres",    debut:plusJours(dm,-14),  fin:dm },
-      { id:"drapeau",  debut:new Date(an,4,10),  fin:new Date(an,4,18) }
+      { id:"independance", debut:new Date(an,0,1), fin:new Date(an,0,1) },
+      { id:"valentin", debut:new Date(an,1,1), fin:new Date(an,1,14) },
+      { id:"femmes", debut:new Date(an,2,1), fin:new Date(an,2,8) },
+      { id:"carnaval", debut:plusJours(p,-56), fin:plusJours(p,-47) },
+      { id:"paques", debut:plusJours(p,-7), fin:plusJours(p,1) },
+      { id:"terre", debut:new Date(an,3,22), fin:new Date(an,3,22) },
+      { id:"travail", debut:new Date(an,4,1), fin:new Date(an,4,1) },
+      { id:"drapeau", debut:new Date(an,4,10), fin:new Date(an,4,18) },
+      { id:"meres", debut:plusJours(dm,-14), fin:dm },
+      { id:"enfants", debut:new Date(an,5,1), fin:new Date(an,5,1) },
+      { id:"peres", debut:plusJours(dp,-7), fin:dp },
+      { id:"boiscaiman", debut:new Date(an,7,14), fin:new Date(an,7,14) },
+      { id:"enseignants", debut:new Date(an,9,5), fin:new Date(an,9,5) },
+      { id:"dessalines", debut:new Date(an,9,17), fin:new Date(an,9,17) },
+      { id:"halloween", debut:new Date(an,9,25), fin:new Date(an,9,31) },
+      { id:"vertieres", debut:new Date(an,10,18), fin:new Date(an,10,18) },
+      { id:"blackfriday", debut:bf, fin:bf },
+      { id:"cybermonday", debut:plusJours(bf,3), fin:plusJours(bf,3) },
+      { id:"noel", debut:new Date(an,11,1), fin:new Date(an,11,26) }
     ];
   }
   function dateDuJour(){
